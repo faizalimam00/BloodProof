@@ -1,0 +1,110 @@
+[
+  {
+    "case": "exit0-limit0",
+    "ok": true,
+    "value": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys; sys.stdout.write('abc\u00e9fg'); sys.stderr.write('xy'); sys.exit(0)"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stdout_chars": 6,
+      "stdout_truncated": true,
+      "stderr": "",
+      "stderr_chars": 2,
+      "stderr_truncated": true
+    }
+  },
+  {
+    "case": "exit0-limit2",
+    "ok": true,
+    "value": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys; sys.stdout.write('abc\u00e9fg'); sys.stderr.write('xy'); sys.exit(0)"
+      ],
+      "returncode": 0,
+      "stdout": "fg",
+      "stdout_chars": 6,
+      "stdout_truncated": true,
+      "stderr": "xy",
+      "stderr_chars": 2,
+      "stderr_truncated": false
+    }
+  },
+  {
+    "case": "exit0-limit6",
+    "ok": true,
+    "value": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys; sys.stdout.write('abc\u00e9fg'); sys.stderr.write('xy'); sys.exit(0)"
+      ],
+      "returncode": 0,
+      "stdout": "abc\u00e9fg",
+      "stdout_chars": 6,
+      "stdout_truncated": false,
+      "stderr": "xy",
+      "stderr_chars": 2,
+      "stderr_truncated": false
+    }
+  },
+  {
+    "case": "exit0-limit8",
+    "ok": true,
+    "value": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys; sys.stdout.write('abc\u00e9fg'); sys.stderr.write('xy'); sys.exit(0)"
+      ],
+      "returncode": 0,
+      "stdout": "abc\u00e9fg",
+      "stdout_chars": 6,
+      "stdout_truncated": false,
+      "stderr": "xy",
+      "stderr_chars": 2,
+      "stderr_truncated": false
+    }
+  },
+  {
+    "case": "exit3-limit2",
+    "ok": false,
+    "value": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys; sys.stdout.write('abc\u00e9fg'); sys.stderr.write('xy'); sys.exit(3)"
+      ],
+      "returncode": 3,
+      "stdout": "fg",
+      "stdout_chars": 6,
+      "stdout_truncated": true,
+      "stderr": "xy",
+      "stderr_chars": 2,
+      "stderr_truncated": false
+    }
+  },
+  {
+    "case": "exit3-limit6",
+    "ok": false,
+    "value": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys; sys.stdout.write('abc\u00e9fg'); sys.stderr.write('xy'); sys.exit(3)"
+      ],
+      "returncode": 3,
+      "stdout": "abc\u00e9fg",
+      "stdout_chars": 6,
+      "stdout_truncated": false,
+      "stderr": "xy",
+      "stderr_chars": 2,
+      "stderr_truncated": false
+    }
+  }
+]

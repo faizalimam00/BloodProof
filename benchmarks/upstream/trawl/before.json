@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "complete": true,
+  "rules": [
+    {
+      "id": "exit0-limit0-exit",
+      "kind": "value_min",
+      "event": "exit0-limit0-exit",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit0-stdout-tail",
+      "kind": "value_min",
+      "event": "exit0-limit0-stdout-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit0-stdout-length",
+      "kind": "value_min",
+      "event": "exit0-limit0-stdout-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit0-stdout-flag",
+      "kind": "value_min",
+      "event": "exit0-limit0-stdout-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit0-stderr-tail",
+      "kind": "value_min",
+      "event": "exit0-limit0-stderr-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit0-stderr-length",
+      "kind": "value_min",
+      "event": "exit0-limit0-stderr-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit0-stderr-flag",
+      "kind": "value_min",
+      "event": "exit0-limit0-stderr-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-exit",
+      "kind": "value_min",
+      "event": "exit0-limit2-exit",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-stdout-tail",
+      "kind": "value_min",
+      "event": "exit0-limit2-stdout-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-stdout-length",
+      "kind": "value_min",
+      "event": "exit0-limit2-stdout-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-stdout-flag",
+      "kind": "value_min",
+      "event": "exit0-limit2-stdout-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-stderr-tail",
+      "kind": "value_min",
+      "event": "exit0-limit2-stderr-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-stderr-length",
+      "kind": "value_min",
+      "event": "exit0-limit2-stderr-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit2-stderr-flag",
+      "kind": "value_min",
+      "event": "exit0-limit2-stderr-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-exit",
+      "kind": "value_min",
+      "event": "exit0-limit6-exit",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-stdout-tail",
+      "kind": "value_min",
+      "event": "exit0-limit6-stdout-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-stdout-length",
+      "kind": "value_min",
+      "event": "exit0-limit6-stdout-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-stdout-flag",
+      "kind": "value_min",
+      "event": "exit0-limit6-stdout-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-stderr-tail",
+      "kind": "value_min",
+      "event": "exit0-limit6-stderr-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-stderr-length",
+      "kind": "value_min",
+      "event": "exit0-limit6-stderr-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit6-stderr-flag",
+      "kind": "value_min",
+      "event": "exit0-limit6-stderr-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-exit",
+      "kind": "value_min",
+      "event": "exit0-limit8-exit",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-stdout-tail",
+      "kind": "value_min",
+      "event": "exit0-limit8-stdout-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-stdout-length",
+      "kind": "value_min",
+      "event": "exit0-limit8-stdout-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-stdout-flag",
+      "kind": "value_min",
+      "event": "exit0-limit8-stdout-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-stderr-tail",
+      "kind": "value_min",
+      "event": "exit0-limit8-stderr-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-stderr-length",
+      "kind": "value_min",
+      "event": "exit0-limit8-stderr-length",
+      "limit": 1
+    },
+    {
+      "id": "exit0-limit8-stderr-flag",
+      "kind": "value_min",
+      "event": "exit0-limit8-stderr-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-exit",
+      "kind": "value_min",
+      "event": "exit3-limit2-exit",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-stdout-tail",
+      "kind": "value_min",
+      "event": "exit3-limit2-stdout-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-stdout-length",
+      "kind": "value_min",
+      "event": "exit3-limit2-stdout-length",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-stdout-flag",
+      "kind": "value_min",
+      "event": "exit3-limit2-stdout-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-stderr-tail",
+      "kind": "value_min",
+      "event": "exit3-limit2-stderr-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-stderr-length",
+      "kind": "value_min",
+      "event": "exit3-limit2-stderr-length",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit2-stderr-flag",
+      "kind": "value_min",
+      "event": "exit3-limit2-stderr-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-exit",
+      "kind": "value_min",
+      "event": "exit3-limit6-exit",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-stdout-tail",
+      "kind": "value_min",
+      "event": "exit3-limit6-stdout-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-stdout-length",
+      "kind": "value_min",
+      "event": "exit3-limit6-stdout-length",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-stdout-flag",
+      "kind": "value_min",
+      "event": "exit3-limit6-stdout-flag",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-stderr-tail",
+      "kind": "value_min",
+      "event": "exit3-limit6-stderr-tail",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-stderr-length",
+      "kind": "value_min",
+      "event": "exit3-limit6-stderr-length",
+      "limit": 1
+    },
+    {
+      "id": "exit3-limit6-stderr-flag",
+      "kind": "value_min",
+      "event": "exit3-limit6-stderr-flag",
+      "limit": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "exit0-limit0-exit",
+      "entity": "exit0-limit0",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit0-stdout-tail",
+      "entity": "exit0-limit0",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit0-stdout-length",
+      "entity": "exit0-limit0",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit0-stdout-flag",
+      "entity": "exit0-limit0",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit0-stderr-tail",
+      "entity": "exit0-limit0",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit0-stderr-length",
+      "entity": "exit0-limit0",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit0-stderr-flag",
+      "entity": "exit0-limit0",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit2-exit",
+      "entity": "exit0-limit2",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit2-stdout-tail",
+      "entity": "exit0-limit2",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit2-stdout-length",
+      "entity": "exit0-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit2-stdout-flag",
+      "entity": "exit0-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit2-stderr-tail",
+      "entity": "exit0-limit2",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit2-stderr-length",
+      "entity": "exit0-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit2-stderr-flag",
+      "entity": "exit0-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit6-exit",
+      "entity": "exit0-limit6",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit6-stdout-tail",
+      "entity": "exit0-limit6",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit6-stdout-length",
+      "entity": "exit0-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit6-stdout-flag",
+      "entity": "exit0-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit6-stderr-tail",
+      "entity": "exit0-limit6",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit6-stderr-length",
+      "entity": "exit0-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit6-stderr-flag",
+      "entity": "exit0-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit8-exit",
+      "entity": "exit0-limit8",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit8-stdout-tail",
+      "entity": "exit0-limit8",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit8-stdout-length",
+      "entity": "exit0-limit8",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit8-stdout-flag",
+      "entity": "exit0-limit8",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit8-stderr-tail",
+      "entity": "exit0-limit8",
+      "value": 1
+    },
+    {
+      "name": "exit0-limit8-stderr-length",
+      "entity": "exit0-limit8",
+      "value": 0
+    },
+    {
+      "name": "exit0-limit8-stderr-flag",
+      "entity": "exit0-limit8",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit2-exit",
+      "entity": "exit3-limit2",
+      "value": 1
+    },
+    {
+      "name": "exit3-limit2-stdout-tail",
+      "entity": "exit3-limit2",
+      "value": 1
+    },
+    {
+      "name": "exit3-limit2-stdout-length",
+      "entity": "exit3-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit2-stdout-flag",
+      "entity": "exit3-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit2-stderr-tail",
+      "entity": "exit3-limit2",
+      "value": 1
+    },
+    {
+      "name": "exit3-limit2-stderr-length",
+      "entity": "exit3-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit2-stderr-flag",
+      "entity": "exit3-limit2",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit6-exit",
+      "entity": "exit3-limit6",
+      "value": 1
+    },
+    {
+      "name": "exit3-limit6-stdout-tail",
+      "entity": "exit3-limit6",
+      "value": 1
+    },
+    {
+      "name": "exit3-limit6-stdout-length",
+      "entity": "exit3-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit6-stdout-flag",
+      "entity": "exit3-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit6-stderr-tail",
+      "entity": "exit3-limit6",
+      "value": 1
+    },
+    {
+      "name": "exit3-limit6-stderr-length",
+      "entity": "exit3-limit6",
+      "value": 0
+    },
+    {
+      "name": "exit3-limit6-stderr-flag",
+      "entity": "exit3-limit6",
+      "value": 0
+    }
+  ]
+}

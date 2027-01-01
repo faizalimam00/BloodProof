@@ -1,0 +1,96 @@
+diff --git a/README.md b/README.md
+index babee99..cd1b54f 100644
+--- a/README.md
++++ b/README.md
+@@ -221,6 +221,7 @@ for outcome in report.failures:
+ ```
+ 
+ - Non-zero exit codes are recorded as `CommandFailed` outcomes with `command`, `returncode`, `stdout`, and `stderr` preserved on `outcome.value`.
++- Each captured stream includes `stdout_chars` / `stderr_chars` (decoded characters before trimming) and `stdout_truncated` / `stderr_truncated` (whether any characters were discarded), including on timeout.
+ - Failures from non-zero exits trigger `retries`, `backoff`, `fail_fast`, `max_failures`, and `retry`/`fail`/`finish` progress events identically to exceptions in `map_items`.
+ - `TimeoutExpired` kills the child process via `subprocess.run` and preserves any captured partial output.
+ - Subprocess output is decoded with `encoding="utf-8", errors="replace"` for consistent cross-platform behavior on Windows, macOS, and Linux.
+diff --git a/src/trawl/runner.py b/src/trawl/runner.py
+index c871f01..504f506 100644
+--- a/src/trawl/runner.py
++++ b/src/trawl/runner.py
+@@ -303,11 +303,13 @@ def map_items(
+     )
+ 
+ 
+-def _trim_output(data: str | bytes | None, limit: int) -> str:
+-    if data is None or limit == 0:
+-        return ""
+-    text = data.decode("utf-8", errors="replace") if isinstance(data, bytes) else data
+-    return text[-limit:]
++def _capture_output(stream: str, data: str | bytes | None, limit: int) -> dict[str, Any]:
++    text = data.decode("utf-8", errors="replace") if isinstance(data, bytes) else (data or "")
++    return {
++        stream: text[-limit:] if limit else "",
++        f"{stream}_chars": len(text),
++        f"{stream}_truncated": len(text) > limit,
++    }
+ 
+ 
+ def run_commands(
+@@ -354,8 +356,8 @@ def run_commands(
+             result = {
+                 "command": argv,
+                 "returncode": None,
+-                "stdout": _trim_output(exc.stdout, capture_limit),
+-                "stderr": _trim_output(exc.stderr, capture_limit),
++                **_capture_output("stdout", exc.stdout, capture_limit),
++                **_capture_output("stderr", exc.stderr, capture_limit),
+             }
+             raise _OutcomeFailure(
+                 result,
+@@ -366,8 +368,8 @@ def run_commands(
+         result = {
+             "command": argv,
+             "returncode": completed.returncode,
+-            "stdout": _trim_output(completed.stdout, capture_limit),
+-            "stderr": _trim_output(completed.stderr, capture_limit),
++            **_capture_output("stdout", completed.stdout, capture_limit),
++            **_capture_output("stderr", completed.stderr, capture_limit),
+         }
+         if completed.returncode != 0:
+             raise _OutcomeFailure(
+diff --git a/tests/test_runner.py b/tests/test_runner.py
+index aade6d6..3dd6682 100644
+--- a/tests/test_runner.py
++++ b/tests/test_runner.py
+@@ -254,3 +254,34 @@ def test_user_exception_named_skipped_is_an_attempted_failure():
+     report = map_items(task, [1])
+     assert report.failures == report.outcomes
+     assert not report.skipped
++
++
++@pytest.mark.parametrize("limit", [0, 3, 6, 10])
++@pytest.mark.parametrize("exit_code", [0, 3])
++def test_run_commands_reports_capture_truncation(limit, exit_code):
++    script = (
++        "import sys; sys.stdout.write('abcdef'); sys.stderr.write('xy'); "
++        f"sys.exit({exit_code})"
++    )
++    report = run_commands([[sys.executable, "-c", script]], capture_limit=limit)
++    value = report.outcomes[0].value
++    for stream, full in (("stdout", "abcdef"), ("stderr", "xy")):
++        assert value[stream] == (full[-limit:] if limit else "")
++        assert value[f"{stream}_chars"] == len(full)
++        assert value[f"{stream}_truncated"] is (len(full) > limit)
++
++
++def test_run_commands_reports_partial_timeout_truncation():
++    script = "import sys,time; sys.stdout.write('abcdef'); sys.stdout.flush(); time.sleep(5)"
++    report = run_commands(
++        [[sys.executable, "-c", script]],
++        capture_limit=3,
++        timeout=0.5,
++    )
++    outcome = report.outcomes[0]
++    assert outcome.error["type"] == "TimeoutExpired"
++    assert outcome.value["stdout"] == "def"
++    assert outcome.value["stdout_chars"] == 6
++    assert outcome.value["stdout_truncated"] is True
++    assert outcome.value["stderr_chars"] == 0
++    assert outcome.value["stderr_truncated"] is False
