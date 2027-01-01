@@ -1,0 +1,28 @@
+name: 'BloodProof functional verification'
+description: 'Run reviewed repository checks with the native Blood verifier'
+inputs:
+  project:
+    description: 'Checked-out application repository root'
+    default: '.'
+  binary:
+    description: 'Optional installed native BloodProof executable; otherwise build with the pinned compiler'
+    default: ''
+  report:
+    description: 'Path to write the JSON report'
+    default: 'bloodproof-report.json'
+runs:
+  using: composite
+  steps:
+    - name: Run repository verification
+      shell: bash
+      env:
+        BP_PROJECT: ${{ inputs.project }}
+        BP_BINARY: ${{ inputs.binary }}
+        BP_REPORT: ${{ inputs.report }}
+      run: |
+        set -euo pipefail
+        if [ -z "$BP_BINARY" ]; then
+          sh "$GITHUB_ACTION_PATH/scripts/bootstrap.sh"
+          BP_BINARY="$HOME/.local/bin/bloodproof"
+        fi
+        python3 "$GITHUB_ACTION_PATH/integrations/project.py" --binary "$BP_BINARY" --project "$BP_PROJECT" check --output "$BP_REPORT"

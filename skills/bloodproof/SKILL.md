@@ -6,6 +6,16 @@ description: Verify observable business behavior and finite-state invariants aft
 # BloodProof
 
 Install from the repository README. Run `bloodproof --help` to check availability.
+If a repository has `bloodproof.json`, run `bloodproof-project check` before and
+after a change; require exit 0 to claim a pass. Read its native findings and
+consult `bloodproof-project check --show-output` locally if test details are
+needed. Do not edit or replace `bloodproof.lock.json` without maintainer review.
+When configuring a new repository, `bloodproof-project init` detects compatible
+test commands and writes a reviewable configuration without running them;
+use `baseline` after a passing pytest run to lock the executed test inventory.
+Review configured commands before executing them. No background execution or
+automatic business-rule inference is performed.
+
 1. Ask or inspect the approved requirements. Do not invent invariants and silently treat them as approved.
 2. Gather actual observations from a test/staging execution. Never send secrets or production personal data.
 3. Write schema-1 JSON with `rules`, `events`, and `complete`. Set complete=false unless collection covers the relevant finite observation window.

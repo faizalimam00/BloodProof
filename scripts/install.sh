@@ -19,5 +19,9 @@ blood build --release -o "$tmp/bloodproof"
 "$tmp/bloodproof" verify examples/valid-charge.json >/dev/null
 install -m 755 "$tmp/bloodproof" "$HOME/.local/bin/bloodproof"
 echo "Installed $HOME/.local/bin/bloodproof. Add ~/.local/bin to PATH."
+if command -v python3 >/dev/null 2>&1; then
+  install -m 755 integrations/project.py "$HOME/.local/bin/bloodproof-project"
+  echo "Installed bloodproof-project. From your app repository: bloodproof-project init"
+fi
 echo "Try: bloodproof verify examples/duplicate-charge.json"
 echo "For MCP: python3 $(pwd)/integrations/mcp_server.py --binary $HOME/.local/bin/bloodproof"

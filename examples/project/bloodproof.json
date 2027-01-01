@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "retry-charge",
+      "kind": "trace",
+      "argv": ["python3", "observe.py"],
+      "timeout_seconds": 30,
+      "rules": [
+        {"id": "exactly-one-min", "kind": "value_min", "event": "charge_count", "limit": 1},
+        {"id": "exactly-one-max", "kind": "value_max", "event": "charge_count", "limit": 1},
+        {"id": "amount-min", "kind": "value_min", "event": "charge_total", "limit": 1200},
+        {"id": "amount-max", "kind": "value_max", "event": "charge_total", "limit": 1200}
+      ]
+    }
+  ]
+}

@@ -39,16 +39,28 @@ jobs:
           code=$?
           set -e
           test "$code" = 1
-      - name: MCP adapter tests
-        run: python3 -m unittest discover -s tests -v
-      - name: Screening benchmark
-        run: python3 benchmarks/screen.py --binary ./bloodproof
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install test-only pytest dependency
+        run: python3 -m pip install pytest==8.4.1
+      - name: MCP and repository adapter tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Exercise composite action against the SQLite example
+        uses: ./
+        with:
+          project: examples/project
+          binary: ${{ github.workspace }}/bloodproof
+          report: ${{ runner.temp }}/bloodproof-project-evidence.json
+      - name: Screening benchmark
+        run: python3 benchmarks/screen.py --binary ./bloodproof
       - name: Real upstream regression benchmark
         run: |
           python3 benchmarks/oss/run.py --binary ./bloodproof --cache "$RUNNER_TEMP/bloodproof-oss" --install --output "$RUNNER_TEMP/oss-evidence.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloodproof-project-evidence
+          path: ${{ runner.temp }}/bloodproof-project-evidence.json
       - uses: actions/upload-artifact@v4
         with:
           name: bloodproof-oss-evidence

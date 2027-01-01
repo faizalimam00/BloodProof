@@ -34,6 +34,25 @@ bloodproof diff examples/side-effect-diff.json    # exits 1 intentionally
 
 No account, tokens, cloud service, Docker or Kubernetes required. Once Blood is installed, verification runs locally. GitHub Actions builds a Linux binary artifact for successful runs; native binaries for other operating systems are not yet published.
 
+## One-command repository integration
+
+After installation, enter your application repository and run:
+
+```sh
+bloodproof-project init
+bloodproof-project check
+bloodproof-project baseline  # optional, passing pytest suite only
+```
+
+The companion creates a reviewable config, runs the existing tests with
+native Blood verification, emits machine-readable results, and can detect
+missing/skipped baseline test identities. It also supports custom commands
+and approved business-rule trace producers. The core verifier remains Blood;
+the companion is a thin Python orchestration layer.
+
+[Full integration guide](PROJECT.md) · [GitHub Action](action.yml) ·
+[Real HTTPX integration results](benchmarks/project/README.md)
+
 ## Plug into an AI agent
 
 **Universal prompt** (for any coding assistant with a shell):

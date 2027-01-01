@@ -1,0 +1,116 @@
+{
+  "project": "encode/httpx",
+  "runs": {
+    "baseline": {
+      "verdict": "pass",
+      "baseline_used": false,
+      "config_sha256": "8f089b6fb4bac850688b9ea9b2a612a1241baaea31e56ef727965f43743f911d",
+      "git_revision": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "metrics": {
+        "tests": 831,
+        "passed": 831,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      "native": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 5,
+        "observations": 6,
+        "findings": [],
+        "uncovered": []
+      }
+    },
+    "before": {
+      "verdict": "fail",
+      "baseline_used": true,
+      "config_sha256": "8f089b6fb4bac850688b9ea9b2a612a1241baaea31e56ef727965f43743f911d",
+      "git_revision": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "metrics": {
+        "tests": 836,
+        "passed": 832,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 1,
+        "missing_baseline_tests": 0
+      },
+      "native": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 6,
+        "observations": 7,
+        "findings": [
+          {
+            "rule": "failed-max",
+            "entity": "tests",
+            "index": 2,
+            "message": "value above maximum"
+          },
+          {
+            "rule": "exit_code-max",
+            "entity": "tests",
+            "index": 5,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      }
+    },
+    "after": {
+      "verdict": "pass",
+      "baseline_used": true,
+      "config_sha256": "8f089b6fb4bac850688b9ea9b2a612a1241baaea31e56ef727965f43743f911d",
+      "git_revision": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "metrics": {
+        "tests": 836,
+        "passed": 836,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "missing_baseline_tests": 0
+      },
+      "native": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 6,
+        "observations": 7,
+        "findings": [],
+        "uncovered": []
+      }
+    },
+    "removed": {
+      "verdict": "fail",
+      "baseline_used": true,
+      "config_sha256": "8f089b6fb4bac850688b9ea9b2a612a1241baaea31e56ef727965f43743f911d",
+      "git_revision": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "metrics": {
+        "tests": 822,
+        "passed": 822,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "missing_baseline_tests": 14
+      },
+      "native": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 6,
+        "observations": 7,
+        "findings": [
+          {
+            "rule": "missing_baseline_tests-max",
+            "entity": "tests",
+            "index": 6,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      }
+    }
+  }
+}
