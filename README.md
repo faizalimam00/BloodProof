@@ -148,6 +148,21 @@ The HTTPX candidate was independently reproduced. Novelty and upstream
 maintainer acceptance remain unverified; it is not an accepted upstream fix.
 Changed event tuples and failing variants are not independent bug counts.
 
+## Upstream contributions
+
+BloodProof has been used as an additional, reproducible behavioral verifier
+for these AI-assisted contributions to external open-source projects. They do
+not add BloodProof as a dependency. Open PRs are not maintainer endorsements.
+
+| Upstream pull request | Reproducible evidence | Status on 2027-01-02 |
+|---|---|---|
+| [Trawl #14](https://github.com/Tuhin-SnapD/trawl/pull/14) — command-output truncation metadata | [42 checks; 24 failing before, 0 after](benchmarks/upstream/trawl/README.md) | Open; automated review reported no actionable comments |
+| [PyPika #3652](https://github.com/kayak/pypika/pull/3652) — SQLite compound pagination | [24 real SQLite query comparisons; 12 failing before, 0 after](benchmarks/upstream/pypika-compound-pagination/README.md) | Open; awaiting review |
+
+The Trawl issue was already reported. The PyPika defect was independently
+reproduced and no matching issue or patch for its exact scope was found in
+our search; upstream confirmation is pending.
+
 ## Verdicts, not promises
 
 | Exit | Verdict | Meaning |
