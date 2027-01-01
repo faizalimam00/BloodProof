@@ -1,0 +1,104 @@
+namespace bloodproof
+
+@derive(std.Json)
+pub struct Edge {
+    from: str,
+    action: str,
+    to: str,
+}
+
+@derive(std.Json)
+pub struct Model {
+    schema: u64,
+    initial: str,
+    states: Vec<str>,
+    transitions: Vec<Edge>,
+    forbidden: Vec<str>,
+    max_depth: u64 = 32,
+}
+
+@derive(std.Json)
+pub struct ModelReport {
+    schema: u64,
+    verdict: str,
+    visited: u64,
+    steps: Vec<Edge>,
+    reason: str,
+}
+
+struct Node {
+    state: str,
+    path: Vec<Edge>,
+}
+
+pub fn model_result(verdict: str, visited: u64, steps: Vec<Edge>, reason: str) -> ModelReport {
+    ModelReport { schema: 1, verdict: verdict.clone(), visited, steps: steps.clone(), reason: reason.clone() }
+}
+
+// Breadth-first search: shortest counterexample in the supplied finite graph.
+pub fn explore(m: Model) -> ModelReport {
+    if m.schema != 1 || m.states.is_empty() || m.states.len() > 1000 || m.transitions.len() > 10000 || m.max_depth > 1000 || m.forbidden.is_empty() {
+        return model_result("invalid", 0, [], "invalid schema or model limits")
+    }
+    let known: Map<str, bool> = Map.new()
+    for state in m.states {
+        if state.is_empty() || known.lookup(state).is_some() { return model_result("invalid", 0, [], "empty or duplicate state") }
+        known.insert(state.clone(), true)
+    }
+    if !(known.lookup(m.initial) ?? false) { return model_result("invalid", 0, [], "unknown initial state") }
+    for state in m.forbidden {
+        if !(known.lookup(state) ?? false) { return model_result("invalid", 0, [], "unknown forbidden state") }
+    }
+    for edge in m.transitions {
+        if edge.action.is_empty() || !(known.lookup(edge.from) ?? false) || !(known.lookup(edge.to) ?? false) {
+            return model_result("invalid", 0, [], "unknown state or empty action in transition")
+        }
+    }
+    let todo: Vec<Node> = [Node { state: m.initial.clone(), path: [] }]
+    let seen: Map<str, bool> = Map.new()
+    seen.insert(m.initial.clone(), true)
+    let head: u64 = 0
+    let truncated = false
+    while head < todo.len() {
+        let state = todo[head].state.clone()
+        let path = todo[head].path.clone()
+        head += 1
+        if m.forbidden.contains(state) { return model_result("fail", head, path, "forbidden state reachable") }
+        for edge in m.transitions {
+            if edge.from != state || seen.lookup(edge.to).is_some() { continue }
+            if path.len() >= m.max_depth {
+                truncated = true
+                continue
+            }
+            let next_path = path.clone()
+            next_path.push(edge.clone())
+            todo.push(Node { state: edge.to.clone(), path: move next_path })
+            seen.insert(edge.to.clone(), true)
+        }
+    }
+    if truncated { model_result("inconclusive", head, [], "depth bound reached") }
+    else { model_result("pass", head, [], "all reachable model states explored") }
+}
+
+pub fn explore_text(text: str) -> ModelReport {
+    let model = std.json.decode<Model>(text) catch {
+        std.json.Bad { .. } => return model_result("invalid", 0, [], "invalid model JSON"),
+    }
+    explore(model)
+}
+
+test "shortest counterexample" {
+    let m = explore_text("{\"schema\":1,\"initial\":\"ready\",\"states\":[\"ready\",\"paid\",\"duplicate\"],\"transitions\":[{\"from\":\"ready\",\"action\":\"pay\",\"to\":\"paid\"},{\"from\":\"paid\",\"action\":\"retry\",\"to\":\"duplicate\"}],\"forbidden\":[\"duplicate\"]}")
+    assert m.verdict == "fail"
+    assert m.steps.len() == 2
+}
+
+test "depth limit is inconclusive" {
+    let m = explore_text("{\"schema\":1,\"initial\":\"ready\",\"states\":[\"ready\",\"paid\"],\"transitions\":[{\"from\":\"ready\",\"action\":\"pay\",\"to\":\"paid\"}],\"forbidden\":[\"paid\"],\"max_depth\":0}")
+    assert m.verdict == "inconclusive"
+}
+
+test "unreachable forbidden state" {
+    let m = explore_text("{\"schema\":1,\"initial\":\"ready\",\"states\":[\"ready\",\"bad\"],\"transitions\":[],\"forbidden\":[\"bad\"]}")
+    assert m.verdict == "pass"
+}

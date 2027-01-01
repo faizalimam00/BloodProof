@@ -1,0 +1,219 @@
+namespace bloodproof
+
+// The versioned input uses explicit observations, not inferred behavior.
+@derive(std.Json)
+pub struct Event {
+    name: str,
+    entity: str,
+    value: i64 = 0,
+}
+
+@derive(std.Json)
+pub struct Rule {
+    id: str,
+    kind: str,
+    event: str,
+    other: str = "",
+    limit: i64 = 0,
+}
+
+@derive(std.Json)
+pub struct Input {
+    schema: u64,
+    complete: bool,
+    rules: Vec<Rule>,
+    events: Vec<Event>,
+}
+
+@derive(std.Json)
+pub struct Finding {
+    rule: str,
+    entity: str,
+    index: i64,
+    message: str,
+}
+
+@derive(std.Json)
+pub struct Report {
+    schema: u64,
+    verdict: str,
+    checked: u64,
+    observations: u64,
+    findings: Vec<Finding>,
+    uncovered: Vec<str> = [],
+}
+
+pub fn validate(input: Input) -> str {
+    if input.schema != 1 { return "unsupported schema" }
+    if input.rules.is_empty() { return "no rules" }
+    if input.rules.len() > 100 || input.events.len() > 10000 { return "input limit exceeded" }
+    for i in 0..input.rules.len() {
+        let r = input.rules[i]
+        if r.id.is_empty() || r.event.is_empty() { return "empty rule id or event" }
+        for j in 0..i {
+            if input.rules[j].id == r.id { return "duplicate rule id" }
+        }
+        match r.kind {
+            "at_most" => if r.limit < 0 { return "negative count limit" },
+            "requires_prior" | "requires_after" => if r.other.is_empty() { return "missing other event" },
+            "value_min" | "value_max" | "forbid" => {},
+            _ => return "unknown rule kind",
+        }
+    }
+    for e in input.events {
+        if e.name.is_empty() || e.entity.is_empty() { return "empty event name or entity" }
+    }
+    ""
+}
+
+pub fn evaluate(input: Input) -> Report {
+    let findings: Vec<Finding> = []
+    let error = validate(input)
+    if !error.is_empty() {
+        findings.push(Finding { rule: "", entity: "", index: -1, message: error.clone() })
+        return Report { schema: 1, verdict: "invalid", checked: 0, observations: input.events.len(), findings: move findings }
+    }
+    let uncovered: Vec<str> = []
+    for r in input.rules {
+        let counts: Map<str, i64> = Map.new()
+        let last: Map<str, u64> = Map.new()
+        let prior: Map<str, bool> = Map.new()
+        let matched = false
+        for i in 0..input.events.len() {
+            let e = input.events[i]
+            if e.name == r.other { last.insert(e.entity.clone(), i) }
+        }
+        for i in 0..input.events.len() {
+            let e = input.events[i]
+            if e.name != r.event {
+                if e.name == r.other { prior.insert(e.entity.clone(), true) }
+                continue
+            }
+            matched = true
+            let message = ""
+            match r.kind {
+                "forbid" => message.push("forbidden event observed"),
+                "value_min" => if e.value < r.limit { message.push("value below minimum") },
+                "value_max" => if e.value > r.limit { message.push("value above maximum") },
+                "at_most" => {
+                    let n = (counts.lookup(e.entity) ?? 0) + 1
+                    counts.insert(e.entity.clone(), n)
+                    if n > r.limit { message.push("event count exceeded") }
+                },
+                "requires_prior" => {
+                    let found = prior.lookup(e.entity) ?? false
+                    if !found && input.complete { message.push("required prior event missing") }
+                },
+                "requires_after" => {
+                    let found = (last.lookup(e.entity) ?? 0) > i
+                    if !found && input.complete { message.push("required subsequent event missing") }
+                },
+                _ => {},
+            }
+            if e.name == r.other { prior.insert(e.entity.clone(), true) }
+            if !message.is_empty() {
+                findings.push(Finding { rule: r.id.clone(), entity: e.entity.clone(), index: i.to_i64(), message: move message })
+            }
+        }
+        if !matched { uncovered.push(r.id.clone()) }
+    }
+    let verdict = if !findings.is_empty() { "fail" } else if !input.complete || !uncovered.is_empty() { "inconclusive" } else { "pass" }
+    Report { schema: 1, verdict: verdict.clone(), checked: input.rules.len(), observations: input.events.len(), findings: move findings, uncovered: move uncovered }
+}
+
+pub fn verify_text(text: str) -> Report {
+    let input = std.json.decode<Input>(text) catch {
+        std.json.Bad { .. } => return Report { schema: 1, verdict: "invalid", checked: 0, observations: 0, findings: [Finding { rule: "", entity: "", index: -1, message: "invalid input JSON" }] },
+    }
+    evaluate(input)
+}
+
+pub fn exit_for(verdict: str) -> u8 {
+    match verdict {
+        "pass" => 0,
+        "fail" => 1,
+        "inconclusive" => 3,
+        _ => 2,
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
+    let args = std.os.args()
+    if args.len() == 1 && (args[0] == "--help" || args[0] == "-h") {
+        return try {
+            std.sys.Stdio.write_out("BloodProof 0.1.0\nUsage: bloodproof (verify|explore) INPUT.json\nExit: 0 pass, 1 fail, 2 invalid, 3 inconclusive.\n")?
+            0
+        } catch { std.sys.IoError { .. } => 2 }
+    }
+    if args.len() != 2 || (args[0] != "verify" && args[0] != "explore") {
+        std.sys.Stdio.eprintln("Usage: bloodproof (verify|explore) INPUT.json")
+        return 2
+    }
+    try {
+        let text = std.sys.Fs.read_text(args[1])?
+        if text.len() > 8000000 {
+            std.sys.Stdio.eprintln("input exceeds 8 MB")
+            return 2
+        }
+        if args[0] == "explore" {
+            let model = explore_text(text)
+            let out = std.json.encode(model)
+            std.sys.Stdio.write_out("$out\n")?
+            return exit_for(model.verdict)
+        }
+        let report = verify_text(text)
+        let out = std.json.encode(report)
+        std.sys.Stdio.write_out("$out\n")?
+        exit_for(report.verdict)
+    } catch {
+        std.sys.IoError { .. } => 2,
+        std.Malformed { .. } => 2,
+    }
+}
+
+test "duplicate charge identified" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"once\",\"kind\":\"at_most\",\"event\":\"charge\",\"limit\":1}],\"events\":[{\"name\":\"charge\",\"entity\":\"a\"},{\"name\":\"charge\",\"entity\":\"a\"}]}")
+    assert r.verdict == "fail"
+    assert r.findings.len() == 1
+    assert r.findings[0].index == 1
+}
+
+test "distinct entities not combined" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"once\",\"kind\":\"at_most\",\"event\":\"charge\",\"limit\":1}],\"events\":[{\"name\":\"charge\",\"entity\":\"a\"},{\"name\":\"charge\",\"entity\":\"b\"}]}")
+    assert r.verdict == "pass"
+}
+
+test "missing subsequent outcome" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"ship\",\"kind\":\"requires_after\",\"event\":\"paid\",\"other\":\"shipped\"}],\"events\":[{\"name\":\"paid\",\"entity\":\"a\"}]}")
+    assert r.verdict == "fail"
+}
+
+test "partial trace inconclusive" {
+    let r = verify_text("{\"schema\":1,\"complete\":false,\"rules\":[{\"id\":\"ship\",\"kind\":\"requires_after\",\"event\":\"paid\",\"other\":\"shipped\"}],\"events\":[{\"name\":\"paid\",\"entity\":\"a\"}]}")
+    assert r.verdict == "inconclusive"
+}
+
+test "unknown rule invalid" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"x\",\"kind\":\"unknown\",\"event\":\"paid\"}],\"events\":[]}")
+    assert r.verdict == "invalid"
+}
+
+test "uncovered rules are inconclusive" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"once\",\"kind\":\"at_most\",\"event\":\"charge\",\"limit\":1}],\"events\":[{\"name\":\"unrelated\",\"entity\":\"a\"}]}")
+    assert r.verdict == "inconclusive"
+    assert r.uncovered.len() == 1
+}
+
+test "prior event must be same entity" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"auth\",\"kind\":\"requires_prior\",\"event\":\"charge\",\"other\":\"authorized\"}],\"events\":[{\"name\":\"authorized\",\"entity\":\"b\"},{\"name\":\"charge\",\"entity\":\"a\"}]}")
+    assert r.verdict == "fail"
+}
+
+test "positive violation on partial trace" {
+    let r = verify_text("{\"schema\":1,\"complete\":false,\"rules\":[{\"id\":\"once\",\"kind\":\"at_most\",\"event\":\"charge\",\"limit\":1}],\"events\":[{\"name\":\"charge\",\"entity\":\"a\"},{\"name\":\"charge\",\"entity\":\"a\"}]}")
+    assert r.verdict == "fail"
+}
+
+test "malformed JSON invalid" {
+    assert verify_text("{").verdict == "invalid"
+}

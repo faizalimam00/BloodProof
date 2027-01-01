@@ -1,0 +1,1 @@
+{"schema":1,"complete":true,"rules":[{"id":"charge-once","kind":"at_most","event":"charged","limit":1},{"id":"authorize-first","kind":"requires_prior","event":"charged","other":"authorized"}],"events":[{"name":"authorized","entity":"order-1"},{"name":"charged","entity":"order-1"},{"name":"charged","entity":"order-1"}]}

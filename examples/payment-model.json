@@ -1,0 +1,1 @@
+{"schema":1,"initial":"ready","states":["ready","paid","duplicate"],"transitions":[{"from":"ready","action":"pay","to":"paid"},{"from":"paid","action":"retry","to":"duplicate"}],"forbidden":["duplicate"],"max_depth":16}

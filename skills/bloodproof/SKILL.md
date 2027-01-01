@@ -1,0 +1,15 @@
+---
+name: bloodproof
+description: Verify observable business behavior and finite-state invariants after changing code. Use when a user asks to validate an implementation, debug missing events, or check retries, authorization, idempotency, or state transitions.
+---
+
+# BloodProof
+
+Install from the repository README. Run `bloodproof --help` to check availability.
+1. Ask or inspect the approved requirements. Do not invent invariants and silently treat them as approved.
+2. Gather actual observations from a test/staging execution. Never send secrets or production personal data.
+3. Write schema-1 JSON with `rules`, `events`, and `complete`. Set complete=false unless collection covers the relevant finite observation window.
+4. Run `bloodproof verify INPUT.json` or call MCP tool `bloodproof_verify` with {"input": document}.
+5. For an explicit finite-state model, call `bloodproof explore MODEL.json` or MCP `bloodproof_explore`.
+6. Use findings as evidence, distinguish invalid/inconclusive from pass, and replay failures after a fix. A pass only covers supplied evidence; it is not proof of arbitrary code correctness.
+7. Never rewrite an approved rule just to make a failure disappear.

@@ -1,0 +1,42 @@
+name: BloodProof CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Blood toolchain
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh -o /tmp/blood-install.sh
+          sh /tmp/blood-install.sh --version 0.0.30
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Compile and test
+        run: |
+          blood --version
+          blood check
+          blood lint
+          blood test --engine vm
+          blood test
+          blood build --release -o bloodproof
+          ./bloodproof verify examples/valid-charge.json
+          set +e
+          ./bloodproof verify examples/duplicate-charge.json
+          code=$?
+          set -e
+          test "$code" = 1
+          set +e
+          ./bloodproof explore examples/payment-model.json
+          code=$?
+          set -e
+          test "$code" = 1
+      - name: MCP adapter tests
+        run: python3 -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloodproof-linux-x86_64
+          path: bloodproof
