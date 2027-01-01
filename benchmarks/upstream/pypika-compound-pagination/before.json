@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "complete": true,
+  "rules": [
+    {
+      "id": "union-offset",
+      "kind": "value_min",
+      "event": "union-offset",
+      "limit": 1
+    },
+    {
+      "id": "union-past-end",
+      "kind": "value_min",
+      "event": "union-past-end",
+      "limit": 1
+    },
+    {
+      "id": "union-zero-offset",
+      "kind": "value_min",
+      "event": "union-zero-offset",
+      "limit": 1
+    },
+    {
+      "id": "union-explicit-limit",
+      "kind": "value_min",
+      "event": "union-explicit-limit",
+      "limit": 1
+    },
+    {
+      "id": "union-zero-limit",
+      "kind": "value_min",
+      "event": "union-zero-limit",
+      "limit": 1
+    },
+    {
+      "id": "union-clear-limit",
+      "kind": "value_min",
+      "event": "union-clear-limit",
+      "limit": 1
+    },
+    {
+      "id": "union_all-offset",
+      "kind": "value_min",
+      "event": "union_all-offset",
+      "limit": 1
+    },
+    {
+      "id": "union_all-past-end",
+      "kind": "value_min",
+      "event": "union_all-past-end",
+      "limit": 1
+    },
+    {
+      "id": "union_all-zero-offset",
+      "kind": "value_min",
+      "event": "union_all-zero-offset",
+      "limit": 1
+    },
+    {
+      "id": "union_all-explicit-limit",
+      "kind": "value_min",
+      "event": "union_all-explicit-limit",
+      "limit": 1
+    },
+    {
+      "id": "union_all-zero-limit",
+      "kind": "value_min",
+      "event": "union_all-zero-limit",
+      "limit": 1
+    },
+    {
+      "id": "union_all-clear-limit",
+      "kind": "value_min",
+      "event": "union_all-clear-limit",
+      "limit": 1
+    },
+    {
+      "id": "intersect-offset",
+      "kind": "value_min",
+      "event": "intersect-offset",
+      "limit": 1
+    },
+    {
+      "id": "intersect-past-end",
+      "kind": "value_min",
+      "event": "intersect-past-end",
+      "limit": 1
+    },
+    {
+      "id": "intersect-zero-offset",
+      "kind": "value_min",
+      "event": "intersect-zero-offset",
+      "limit": 1
+    },
+    {
+      "id": "intersect-explicit-limit",
+      "kind": "value_min",
+      "event": "intersect-explicit-limit",
+      "limit": 1
+    },
+    {
+      "id": "intersect-zero-limit",
+      "kind": "value_min",
+      "event": "intersect-zero-limit",
+      "limit": 1
+    },
+    {
+      "id": "intersect-clear-limit",
+      "kind": "value_min",
+      "event": "intersect-clear-limit",
+      "limit": 1
+    },
+    {
+      "id": "except_of-offset",
+      "kind": "value_min",
+      "event": "except_of-offset",
+      "limit": 1
+    },
+    {
+      "id": "except_of-past-end",
+      "kind": "value_min",
+      "event": "except_of-past-end",
+      "limit": 1
+    },
+    {
+      "id": "except_of-zero-offset",
+      "kind": "value_min",
+      "event": "except_of-zero-offset",
+      "limit": 1
+    },
+    {
+      "id": "except_of-explicit-limit",
+      "kind": "value_min",
+      "event": "except_of-explicit-limit",
+      "limit": 1
+    },
+    {
+      "id": "except_of-zero-limit",
+      "kind": "value_min",
+      "event": "except_of-zero-limit",
+      "limit": 1
+    },
+    {
+      "id": "except_of-clear-limit",
+      "kind": "value_min",
+      "event": "except_of-clear-limit",
+      "limit": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "union-offset",
+      "entity": "union-offset",
+      "value": 0
+    },
+    {
+      "name": "union-past-end",
+      "entity": "union-past-end",
+      "value": 0
+    },
+    {
+      "name": "union-zero-offset",
+      "entity": "union-zero-offset",
+      "value": 1
+    },
+    {
+      "name": "union-explicit-limit",
+      "entity": "union-explicit-limit",
+      "value": 1
+    },
+    {
+      "name": "union-zero-limit",
+      "entity": "union-zero-limit",
+      "value": 1
+    },
+    {
+      "name": "union-clear-limit",
+      "entity": "union-clear-limit",
+      "value": 0
+    },
+    {
+      "name": "union_all-offset",
+      "entity": "union_all-offset",
+      "value": 0
+    },
+    {
+      "name": "union_all-past-end",
+      "entity": "union_all-past-end",
+      "value": 0
+    },
+    {
+      "name": "union_all-zero-offset",
+      "entity": "union_all-zero-offset",
+      "value": 1
+    },
+    {
+      "name": "union_all-explicit-limit",
+      "entity": "union_all-explicit-limit",
+      "value": 1
+    },
+    {
+      "name": "union_all-zero-limit",
+      "entity": "union_all-zero-limit",
+      "value": 1
+    },
+    {
+      "name": "union_all-clear-limit",
+      "entity": "union_all-clear-limit",
+      "value": 0
+    },
+    {
+      "name": "intersect-offset",
+      "entity": "intersect-offset",
+      "value": 0
+    },
+    {
+      "name": "intersect-past-end",
+      "entity": "intersect-past-end",
+      "value": 0
+    },
+    {
+      "name": "intersect-zero-offset",
+      "entity": "intersect-zero-offset",
+      "value": 1
+    },
+    {
+      "name": "intersect-explicit-limit",
+      "entity": "intersect-explicit-limit",
+      "value": 1
+    },
+    {
+      "name": "intersect-zero-limit",
+      "entity": "intersect-zero-limit",
+      "value": 1
+    },
+    {
+      "name": "intersect-clear-limit",
+      "entity": "intersect-clear-limit",
+      "value": 0
+    },
+    {
+      "name": "except_of-offset",
+      "entity": "except_of-offset",
+      "value": 0
+    },
+    {
+      "name": "except_of-past-end",
+      "entity": "except_of-past-end",
+      "value": 0
+    },
+    {
+      "name": "except_of-zero-offset",
+      "entity": "except_of-zero-offset",
+      "value": 1
+    },
+    {
+      "name": "except_of-explicit-limit",
+      "entity": "except_of-explicit-limit",
+      "value": 1
+    },
+    {
+      "name": "except_of-zero-limit",
+      "entity": "except_of-zero-limit",
+      "value": 1
+    },
+    {
+      "name": "except_of-clear-limit",
+      "entity": "except_of-clear-limit",
+      "value": 0
+    }
+  ]
+}
