@@ -13,7 +13,7 @@ class TransportTests(unittest.TestCase):
         req = {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}
         self.assertEqual(m.response("/bin/unused", req)["result"]["protocolVersion"], "2025-11-25")
         req["method"] = "tools/list"
-        self.assertEqual(len(m.response("/bin/unused", req)["result"]["tools"]), 2)
+        self.assertEqual(len(m.response("/bin/unused", req)["result"]["tools"]), 3)
 
     def test_notifications_are_silent(self):
         self.assertIsNone(m.response("/bin/unused", {"jsonrpc":"2.0","method":"notifications/initialized"}))

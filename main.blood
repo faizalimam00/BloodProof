@@ -141,12 +141,12 @@ pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
     let args = std.os.args()
     if args.len() == 1 && (args[0] == "--help" || args[0] == "-h") {
         return try {
-            std.sys.Stdio.write_out("BloodProof 0.1.0\nUsage: bloodproof (verify|explore) INPUT.json\nExit: 0 pass, 1 fail, 2 invalid, 3 inconclusive.\n")?
+            std.sys.Stdio.write_out("BloodProof 0.1.0\nUsage: bloodproof (verify|explore|diff) INPUT.json\nExit: 0 pass, 1 fail, 2 invalid, 3 inconclusive.\n")?
             0
         } catch { std.sys.IoError { .. } => 2 }
     }
-    if args.len() != 2 || (args[0] != "verify" && args[0] != "explore") {
-        std.sys.Stdio.eprintln("Usage: bloodproof (verify|explore) INPUT.json")
+    if args.len() != 2 || (args[0] != "verify" && args[0] != "explore" && args[0] != "diff") {
+        std.sys.Stdio.eprintln("Usage: bloodproof (verify|explore|diff) INPUT.json")
         return 2
     }
     try {
@@ -154,6 +154,12 @@ pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
         if text.len() > 8000000 {
             std.sys.Stdio.eprintln("input exceeds 8 MB")
             return 2
+        }
+        if args[0] == "diff" {
+            let report = diff_text(text)
+            let out = std.json.encode(report)
+            std.sys.Stdio.write_out("$out\n")?
+            return exit_for(report.verdict)
         }
         if args[0] == "explore" {
             let model = explore_text(text)

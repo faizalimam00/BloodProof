@@ -21,6 +21,7 @@ sh scripts/install.sh
 bloodproof verify examples/valid-charge.json
 bloodproof verify examples/duplicate-charge.json  # exits 1 intentionally
 bloodproof explore examples/payment-model.json    # exits 1 intentionally
+bloodproof diff examples/side-effect-diff.json    # exits 1 intentionally
 ```
 
 No account, tokens, cloud service, Docker or Kubernetes required. Once Blood is installed, verification runs locally. GitHub Actions builds a Linux binary artifact for successful runs; native binaries for other operating systems are not yet published.
@@ -48,7 +49,7 @@ For an MCP-capable host, add the following stdio server using absolute paths on 
 }
 ```
 
-The two tools are `bloodproof_verify` and `bloodproof_explore` with an inline `{"input": {...}}` argument. Copy the skill folder to your host's supported skills location if desired. MCP is a thin transport; the verifier itself is Blood. Hosted chat-only assistants need a connected execution environment or an MCP host to actually run the tool.
+Generate this config automatically with `python3 scripts/agent_config.py` (after installation). The three tools are `bloodproof_verify`, `bloodproof_explore`, and `bloodproof_diff` with an inline `{"input": {...}}` argument. Copy the skill folder to your host's supported skills location if desired. MCP is a thin transport; the verifier itself is Blood. Hosted chat-only assistants need a connected execution environment or an MCP host to actually run the tool.
 
 ## Observed behavior
 
@@ -81,7 +82,7 @@ Each rule applies separately to each entity. Event array order is observed order
 | value_min | Event value must be >= limit. |
 | value_max | Event value must be <= limit. |
 
-Event value defaults to 0; emit an explicit numeric value for value rules. A partial trace cannot establish an absence; set complete=true only for the relevant closed observation window. Unexercised rules produce an inconclusive result rather than a vacuous pass. Positive observed violations such as duplicate charges can fail on partial traces. The tool does not yet collect trace data itself; instrument the test application to emit these observations.
+Event value defaults to 0; emit an explicit numeric value for value rules. A partial trace cannot establish an absence; set complete=true only for the relevant closed observation window. Unexercised rules produce an inconclusive result rather than a vacuous pass. Positive observed violations such as duplicate charges can fail on partial traces. The tool does not automatically collect traces. Use the small explicit recorders in `integrations/python/bloodproof_trace.py` or `integrations/typescript/bloodproof_trace.ts` to emit observations during tests.
 
 ## Finite-state exploration
 
@@ -90,6 +91,10 @@ bloodproof explore examples/payment-model.json
 ```
 
 Supply schema, initial state, distinct named states, directed transitions (from/action/to), forbidden states and optional max_depth (default 32). Breadth-first exploration returns a shortest path to a forbidden state. A depth-limited result is inconclusive unless a violation is found. A pass applies only to the provided finite graph, not source code or unstated transitions.
+
+## Behavioral diff
+
+Run `bloodproof diff examples/side-effect-diff.json`. Provide schema 1, complete, baseline and candidate event arrays, and optional allow_events (explicitly approved event names to exclude). The engine compares exact event name/entity/value tuples by multiplicity. It does not compare causal order or infer semantic equivalence; use the ordering rules in verify mode for sequence requirements. Use matching test inputs and known-complete observation windows for both runs.
 
 ## Verdict contract
 
@@ -116,7 +121,7 @@ python3 -m unittest discover -s tests -v
 - Phase 1: native-language rule verification, explicit input contracts, reproducible examples and tests.
 - Phase 2: finite graph exploration and shortest counterexamples.
 - Phase 3: local MCP transport, agent skill, installer and CI.
-- Phase 4 (planned): instrumented Python/TypeScript adapters, real baseline/head side-effect diff and replay capsules.
+- Phase 4: explicit Python/TypeScript recorders, observed event multiset diff, generated MCP configuration, and native end-to-end adapter tests. Automated recording/replay capsules and broader differential execution remain planned.
 - Phase 5 (planned): benchmark across independent applications and external developer feedback before broader framework development.
 
 The current BFS is implemented in Blood and is bounded to explicit state graphs. It does not claim to formally verify arbitrary programs or automatically model external systems.

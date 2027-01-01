@@ -11,5 +11,6 @@ Install from the repository README. Run `bloodproof --help` to check availabilit
 3. Write schema-1 JSON with `rules`, `events`, and `complete`. Set complete=false unless collection covers the relevant finite observation window.
 4. Run `bloodproof verify INPUT.json` or call MCP tool `bloodproof_verify` with {"input": document}.
 5. For an explicit finite-state model, call `bloodproof explore MODEL.json` or MCP `bloodproof_explore`.
-6. Use findings as evidence, distinguish invalid/inconclusive from pass, and replay failures after a fix. A pass only covers supplied evidence; it is not proof of arbitrary code correctness.
-7. Never rewrite an approved rule just to make a failure disappear.
+6. If baseline and candidate observations use identical inputs, run `bloodproof diff DIFF.json` or MCP `bloodproof_diff` to identify count/value drift. Approve exclusions explicitly.
+7. Use findings as evidence, distinguish invalid/inconclusive from pass, and replay failures after a fix. A pass only covers supplied evidence; it is not proof of arbitrary code correctness.
+8. Never rewrite an approved rule just to make a failure disappear.

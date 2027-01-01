@@ -1,0 +1,95 @@
+namespace bloodproof
+
+@derive(std.Json)
+pub struct DiffInput {
+    schema: u64,
+    complete: bool,
+    baseline: Vec<Event>,
+    candidate: Vec<Event>,
+    allow_events: Vec<str> = [],
+}
+
+@derive(std.Json)
+pub struct Change {
+    event: str,
+    entity: str,
+    value: i64,
+    before: u64,
+    after: u64,
+}
+
+@derive(std.Json)
+pub struct DiffReport {
+    schema: u64,
+    verdict: str,
+    changes: Vec<Change>,
+    reason: str,
+}
+
+// Compare exact observed event tuples, excluding explicitly allowed event types.
+// This is a multiset comparison, not a claim about causal order or execution equivalence.
+pub fn diff_events(d: DiffInput) -> DiffReport {
+    if d.schema != 1 || d.baseline.len() > 10000 || d.candidate.len() > 10000 || d.allow_events.len() > 100 {
+        return DiffReport { schema: 1, verdict: "invalid", changes: [], reason: "invalid schema or limits" }
+    }
+    let before: Map<str, u64> = Map.new()
+    let after: Map<str, u64> = Map.new()
+    let ordered: Vec<Event> = []
+    let known: Map<str, bool> = Map.new()
+    for e in d.baseline {
+        if e.name.is_empty() || e.entity.is_empty() { return DiffReport { schema: 1, verdict: "invalid", changes: [], reason: "empty event name or entity" } }
+        if d.allow_events.contains(e.name) { continue }
+        let key = std.json.encode(e)
+        before.insert(key.clone(), (before.lookup(key) ?? 0) + 1)
+        if !known.lookup(key).is_some() {
+            known.insert(key.clone(), true)
+            ordered.push(e.clone())
+        }
+    }
+    for e in d.candidate {
+        if e.name.is_empty() || e.entity.is_empty() { return DiffReport { schema: 1, verdict: "invalid", changes: [], reason: "empty event name or entity" } }
+        if d.allow_events.contains(e.name) { continue }
+        let key = std.json.encode(e)
+        after.insert(key.clone(), (after.lookup(key) ?? 0) + 1)
+        if !known.lookup(key).is_some() {
+            known.insert(key.clone(), true)
+            ordered.push(e.clone())
+        }
+    }
+    let changes: Vec<Change> = []
+    for e in ordered {
+        let key = std.json.encode(e)
+        let b = before.lookup(key) ?? 0
+        let a = after.lookup(key) ?? 0
+        if a != b {
+            changes.push(Change { event: e.name.clone(), entity: e.entity.clone(), value: e.value, before: b, after: a })
+        }
+    }
+    let verdict = if !d.complete || ordered.is_empty() { "inconclusive" } else if !changes.is_empty() { "fail" } else { "pass" }
+    let reason = if verdict == "inconclusive" { "incomplete or no comparable observations" } else if verdict == "fail" { "unexpected observed event count or value change" } else { "observed event multisets match" }
+    DiffReport { schema: 1, verdict: verdict.clone(), changes: move changes, reason: reason.clone() }
+}
+
+pub fn diff_text(text: str) -> DiffReport {
+    let data = std.json.decode<DiffInput>(text) catch {
+        std.json.Bad { .. } => return DiffReport { schema: 1, verdict: "invalid", changes: [], reason: "invalid diff JSON" },
+    }
+    diff_events(data)
+}
+
+test "diff detects a duplicate side effect" {
+    let r = diff_text("{\"schema\":1,\"complete\":true,\"baseline\":[{\"name\":\"charge\",\"entity\":\"a\"}],\"candidate\":[{\"name\":\"charge\",\"entity\":\"a\"},{\"name\":\"charge\",\"entity\":\"a\"}]}")
+    assert r.verdict == "fail"
+    assert r.changes[0].before == 1
+    assert r.changes[0].after == 2
+}
+
+test "diff ignores approved event types" {
+    let r = diff_text("{\"schema\":1,\"complete\":true,\"baseline\":[{\"name\":\"charge\",\"entity\":\"a\"}],\"candidate\":[{\"name\":\"charge\",\"entity\":\"a\"},{\"name\":\"metric\",\"entity\":\"a\"}],\"allow_events\":[\"metric\"]}")
+    assert r.verdict == "pass"
+}
+
+test "diff incomplete is inconclusive" {
+    let r = diff_text("{\"schema\":1,\"complete\":false,\"baseline\":[{\"name\":\"charge\",\"entity\":\"a\"}],\"candidate\":[]}")
+    assert r.verdict == "inconclusive"
+}

@@ -1,0 +1,1 @@
+{"schema":1,"complete":true,"baseline":[{"name":"charged","entity":"order-1","value":20}],"candidate":[{"name":"charged","entity":"order-1","value":20},{"name":"charged","entity":"order-1","value":20}],"allow_events":[]}

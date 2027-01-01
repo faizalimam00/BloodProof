@@ -13,6 +13,7 @@ MAX_BYTES = 8_000_000
 PROTOCOLS = {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
 TOOLS = {
     "bloodproof_verify": ("verify", "Evaluate declared business rules against an explicitly complete or partial sequence of observed events."),
+    "bloodproof_diff": ("diff", "Compare complete baseline and candidate event multisets for unexplained side effects."),
     "bloodproof_explore": ("explore", "Explore a supplied finite state graph and return a shortest counterexample to a forbidden state, or a bounded verdict."),
 }
 
