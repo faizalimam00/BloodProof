@@ -43,6 +43,16 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Screening benchmark
         run: python3 benchmarks/screen.py --binary ./bloodproof
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Real upstream regression benchmark
+        run: |
+          python3 benchmarks/oss/run.py --binary ./bloodproof --cache "$RUNNER_TEMP/bloodproof-oss" --install --output "$RUNNER_TEMP/oss-evidence.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloodproof-oss-evidence
+          path: ${{ runner.temp }}/oss-evidence.json
       - uses: actions/upload-artifact@v4
         with:
           name: bloodproof-linux-x86_64

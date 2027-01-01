@@ -1,0 +1,2057 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "system": "Linux",
+    "arch": "x86_64"
+  },
+  "versions": {
+    "sqlite-utils": [
+      "4.2.1",
+      "4.2.2"
+    ],
+    "ruff": [
+      "0.4.8",
+      "0.4.9"
+    ],
+    "black": [
+      "25.11.0",
+      "25.12.0"
+    ]
+  },
+  "summary": {
+    "historical_defects": 11,
+    "historical_detected": 11,
+    "fixed_and_smoke_total": 17,
+    "fixed_and_smoke_passed": 17,
+    "matches_direct_assertion": 28,
+    "executions": 28
+  },
+  "results": [
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "mixed-upsert",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/873",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 8,
+        "observations": 4,
+        "findings": [
+          {
+            "rule": "1_price-min",
+            "entity": "mixed-upsert",
+            "index": 0,
+            "message": "value below minimum"
+          },
+          {
+            "rule": "2_stock-min",
+            "entity": "mixed-upsert",
+            "index": 3,
+            "message": "value below minimum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "1_stock-min",
+            "kind": "value_min",
+            "event": "1_stock",
+            "limit": 11
+          },
+          {
+            "id": "1_stock-max",
+            "kind": "value_max",
+            "event": "1_stock",
+            "limit": 11
+          },
+          {
+            "id": "1_price-min",
+            "kind": "value_min",
+            "event": "1_price",
+            "limit": 20
+          },
+          {
+            "id": "1_price-max",
+            "kind": "value_max",
+            "event": "1_price",
+            "limit": 20
+          },
+          {
+            "id": "2_stock-min",
+            "kind": "value_min",
+            "event": "2_stock",
+            "limit": 30
+          },
+          {
+            "id": "2_stock-max",
+            "kind": "value_max",
+            "event": "2_stock",
+            "limit": 30
+          },
+          {
+            "id": "2_price-min",
+            "kind": "value_min",
+            "event": "2_price",
+            "limit": 41
+          },
+          {
+            "id": "2_price-max",
+            "kind": "value_max",
+            "event": "2_price",
+            "limit": 41
+          }
+        ],
+        "events": [
+          {
+            "name": "1_price",
+            "entity": "mixed-upsert",
+            "value": -1
+          },
+          {
+            "name": "1_stock",
+            "entity": "mixed-upsert",
+            "value": 11
+          },
+          {
+            "name": "2_price",
+            "entity": "mixed-upsert",
+            "value": 41
+          },
+          {
+            "name": "2_stock",
+            "entity": "mixed-upsert",
+            "value": -1
+          }
+        ]
+      },
+      "verification_ms": 0.995
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "required-upsert",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/878",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 4,
+        "observations": 2,
+        "findings": [
+          {
+            "rule": "integrity_errors-max",
+            "entity": "required-upsert",
+            "index": 0,
+            "message": "value above maximum"
+          },
+          {
+            "rule": "qty-min",
+            "entity": "required-upsert",
+            "index": 1,
+            "message": "value below minimum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "integrity_errors-min",
+            "kind": "value_min",
+            "event": "integrity_errors",
+            "limit": 0
+          },
+          {
+            "id": "integrity_errors-max",
+            "kind": "value_max",
+            "event": "integrity_errors",
+            "limit": 0
+          },
+          {
+            "id": "qty-min",
+            "kind": "value_min",
+            "event": "qty",
+            "limit": 9
+          },
+          {
+            "id": "qty-max",
+            "kind": "value_max",
+            "event": "qty",
+            "limit": 9
+          }
+        ],
+        "events": [
+          {
+            "name": "integrity_errors",
+            "entity": "required-upsert",
+            "value": 1
+          },
+          {
+            "name": "qty",
+            "entity": "required-upsert",
+            "value": 5
+          }
+        ]
+      },
+      "verification_ms": 1.176
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "conversion",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/946",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 2,
+        "observations": 1,
+        "findings": [
+          {
+            "rule": "stored_cents-max",
+            "entity": "conversion",
+            "index": 0,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "stored_cents-min",
+            "kind": "value_min",
+            "event": "stored_cents",
+            "limit": 800
+          },
+          {
+            "id": "stored_cents-max",
+            "kind": "value_max",
+            "event": "stored_cents",
+            "limit": 800
+          }
+        ],
+        "events": [
+          {
+            "name": "stored_cents",
+            "entity": "conversion",
+            "value": 80000
+          }
+        ]
+      },
+      "verification_ms": 1.158
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "collation",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/954",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 2,
+        "observations": 1,
+        "findings": [
+          {
+            "rule": "matching_rows-min",
+            "entity": "collation",
+            "index": 0,
+            "message": "value below minimum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "matching_rows-min",
+            "kind": "value_min",
+            "event": "matching_rows",
+            "limit": 1
+          },
+          {
+            "id": "matching_rows-max",
+            "kind": "value_max",
+            "event": "matching_rows",
+            "limit": 1
+          }
+        ],
+        "events": [
+          {
+            "name": "matching_rows",
+            "entity": "collation",
+            "value": 0
+          }
+        ]
+      },
+      "verification_ms": 1.292
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "null-analysis",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/887",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 4,
+        "observations": 2,
+        "findings": [
+          {
+            "rule": "nulls_in_frequency-max",
+            "entity": "null-analysis",
+            "index": 1,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "null_count-min",
+            "kind": "value_min",
+            "event": "null_count",
+            "limit": 2
+          },
+          {
+            "id": "null_count-max",
+            "kind": "value_max",
+            "event": "null_count",
+            "limit": 2
+          },
+          {
+            "id": "nulls_in_frequency-min",
+            "kind": "value_min",
+            "event": "nulls_in_frequency",
+            "limit": 2
+          },
+          {
+            "id": "nulls_in_frequency-max",
+            "kind": "value_max",
+            "event": "nulls_in_frequency",
+            "limit": 2
+          }
+        ],
+        "events": [
+          {
+            "name": "null_count",
+            "entity": "null-analysis",
+            "value": 2
+          },
+          {
+            "name": "nulls_in_frequency",
+            "entity": "null-analysis",
+            "value": 4
+          }
+        ]
+      },
+      "verification_ms": 1.546
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "empty-truncate",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/935",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 2,
+        "observations": 1,
+        "findings": [
+          {
+            "rule": "remaining_rows-max",
+            "entity": "empty-truncate",
+            "index": 0,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "remaining_rows-min",
+            "kind": "value_min",
+            "event": "remaining_rows",
+            "limit": 0
+          },
+          {
+            "id": "remaining_rows-max",
+            "kind": "value_max",
+            "event": "remaining_rows",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "remaining_rows",
+            "entity": "empty-truncate",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.186
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "zero-limit",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/964",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 2,
+        "observations": 1,
+        "findings": [
+          {
+            "rule": "returned_rows-max",
+            "entity": "zero-limit",
+            "index": 0,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "returned_rows-min",
+            "kind": "value_min",
+            "event": "returned_rows",
+            "limit": 0
+          },
+          {
+            "id": "returned_rows-max",
+            "kind": "value_max",
+            "event": "returned_rows",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "returned_rows",
+            "entity": "zero-limit",
+            "value": 2
+          }
+        ]
+      },
+      "verification_ms": 1.385
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "csv-newlines",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/895",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 4,
+        "observations": 2,
+        "findings": [
+          {
+            "rule": "carriage_returns-min",
+            "entity": "csv-newlines",
+            "index": 0,
+            "message": "value below minimum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "carriage_returns-min",
+            "kind": "value_min",
+            "event": "carriage_returns",
+            "limit": 1
+          },
+          {
+            "id": "carriage_returns-max",
+            "kind": "value_max",
+            "event": "carriage_returns",
+            "limit": 1
+          },
+          {
+            "id": "line_feeds-min",
+            "kind": "value_min",
+            "event": "line_feeds",
+            "limit": 1
+          },
+          {
+            "id": "line_feeds-max",
+            "kind": "value_max",
+            "event": "line_feeds",
+            "limit": 1
+          }
+        ],
+        "events": [
+          {
+            "name": "carriage_returns",
+            "entity": "csv-newlines",
+            "value": 0
+          },
+          {
+            "name": "line_feeds",
+            "entity": "csv-newlines",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.105
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.1",
+      "case": "sqlite-smoke",
+      "issue": null,
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 4,
+        "observations": 2,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "rows-min",
+            "kind": "value_min",
+            "event": "rows",
+            "limit": 1
+          },
+          {
+            "id": "rows-max",
+            "kind": "value_max",
+            "event": "rows",
+            "limit": 1
+          },
+          {
+            "id": "value-min",
+            "kind": "value_min",
+            "event": "value",
+            "limit": 15
+          },
+          {
+            "id": "value-max",
+            "kind": "value_max",
+            "event": "value",
+            "limit": 15
+          }
+        ],
+        "events": [
+          {
+            "name": "rows",
+            "entity": "sqlite-smoke",
+            "value": 1
+          },
+          {
+            "name": "value",
+            "entity": "sqlite-smoke",
+            "value": 15
+          }
+        ]
+      },
+      "verification_ms": 1.566
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "mixed-upsert",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/873",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "1_stock-min",
+            "kind": "value_min",
+            "event": "1_stock",
+            "limit": 11
+          },
+          {
+            "id": "1_stock-max",
+            "kind": "value_max",
+            "event": "1_stock",
+            "limit": 11
+          },
+          {
+            "id": "1_price-min",
+            "kind": "value_min",
+            "event": "1_price",
+            "limit": 20
+          },
+          {
+            "id": "1_price-max",
+            "kind": "value_max",
+            "event": "1_price",
+            "limit": 20
+          },
+          {
+            "id": "2_stock-min",
+            "kind": "value_min",
+            "event": "2_stock",
+            "limit": 30
+          },
+          {
+            "id": "2_stock-max",
+            "kind": "value_max",
+            "event": "2_stock",
+            "limit": 30
+          },
+          {
+            "id": "2_price-min",
+            "kind": "value_min",
+            "event": "2_price",
+            "limit": 41
+          },
+          {
+            "id": "2_price-max",
+            "kind": "value_max",
+            "event": "2_price",
+            "limit": 41
+          }
+        ],
+        "events": [
+          {
+            "name": "1_price",
+            "entity": "mixed-upsert",
+            "value": 20
+          },
+          {
+            "name": "1_stock",
+            "entity": "mixed-upsert",
+            "value": 11
+          },
+          {
+            "name": "2_price",
+            "entity": "mixed-upsert",
+            "value": 41
+          },
+          {
+            "name": "2_stock",
+            "entity": "mixed-upsert",
+            "value": 30
+          }
+        ]
+      },
+      "verification_ms": 1.641
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "required-upsert",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/878",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 4,
+        "observations": 2,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "integrity_errors-min",
+            "kind": "value_min",
+            "event": "integrity_errors",
+            "limit": 0
+          },
+          {
+            "id": "integrity_errors-max",
+            "kind": "value_max",
+            "event": "integrity_errors",
+            "limit": 0
+          },
+          {
+            "id": "qty-min",
+            "kind": "value_min",
+            "event": "qty",
+            "limit": 9
+          },
+          {
+            "id": "qty-max",
+            "kind": "value_max",
+            "event": "qty",
+            "limit": 9
+          }
+        ],
+        "events": [
+          {
+            "name": "integrity_errors",
+            "entity": "required-upsert",
+            "value": 0
+          },
+          {
+            "name": "qty",
+            "entity": "required-upsert",
+            "value": 9
+          }
+        ]
+      },
+      "verification_ms": 1.208
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "conversion",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/946",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "stored_cents-min",
+            "kind": "value_min",
+            "event": "stored_cents",
+            "limit": 800
+          },
+          {
+            "id": "stored_cents-max",
+            "kind": "value_max",
+            "event": "stored_cents",
+            "limit": 800
+          }
+        ],
+        "events": [
+          {
+            "name": "stored_cents",
+            "entity": "conversion",
+            "value": 800
+          }
+        ]
+      },
+      "verification_ms": 1.893
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "collation",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/954",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "matching_rows-min",
+            "kind": "value_min",
+            "event": "matching_rows",
+            "limit": 1
+          },
+          {
+            "id": "matching_rows-max",
+            "kind": "value_max",
+            "event": "matching_rows",
+            "limit": 1
+          }
+        ],
+        "events": [
+          {
+            "name": "matching_rows",
+            "entity": "collation",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.679
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "null-analysis",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/887",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 4,
+        "observations": 2,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "null_count-min",
+            "kind": "value_min",
+            "event": "null_count",
+            "limit": 2
+          },
+          {
+            "id": "null_count-max",
+            "kind": "value_max",
+            "event": "null_count",
+            "limit": 2
+          },
+          {
+            "id": "nulls_in_frequency-min",
+            "kind": "value_min",
+            "event": "nulls_in_frequency",
+            "limit": 2
+          },
+          {
+            "id": "nulls_in_frequency-max",
+            "kind": "value_max",
+            "event": "nulls_in_frequency",
+            "limit": 2
+          }
+        ],
+        "events": [
+          {
+            "name": "null_count",
+            "entity": "null-analysis",
+            "value": 2
+          },
+          {
+            "name": "nulls_in_frequency",
+            "entity": "null-analysis",
+            "value": 2
+          }
+        ]
+      },
+      "verification_ms": 1.222
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "empty-truncate",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/935",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "remaining_rows-min",
+            "kind": "value_min",
+            "event": "remaining_rows",
+            "limit": 0
+          },
+          {
+            "id": "remaining_rows-max",
+            "kind": "value_max",
+            "event": "remaining_rows",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "remaining_rows",
+            "entity": "empty-truncate",
+            "value": 0
+          }
+        ]
+      },
+      "verification_ms": 1.565
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "zero-limit",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/964",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "returned_rows-min",
+            "kind": "value_min",
+            "event": "returned_rows",
+            "limit": 0
+          },
+          {
+            "id": "returned_rows-max",
+            "kind": "value_max",
+            "event": "returned_rows",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "returned_rows",
+            "entity": "zero-limit",
+            "value": 0
+          }
+        ]
+      },
+      "verification_ms": 1.185
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "csv-newlines",
+      "issue": "https://github.com/simonw/sqlite-utils/issues/895",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 4,
+        "observations": 2,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "carriage_returns-min",
+            "kind": "value_min",
+            "event": "carriage_returns",
+            "limit": 1
+          },
+          {
+            "id": "carriage_returns-max",
+            "kind": "value_max",
+            "event": "carriage_returns",
+            "limit": 1
+          },
+          {
+            "id": "line_feeds-min",
+            "kind": "value_min",
+            "event": "line_feeds",
+            "limit": 1
+          },
+          {
+            "id": "line_feeds-max",
+            "kind": "value_max",
+            "event": "line_feeds",
+            "limit": 1
+          }
+        ],
+        "events": [
+          {
+            "name": "carriage_returns",
+            "entity": "csv-newlines",
+            "value": 1
+          },
+          {
+            "name": "line_feeds",
+            "entity": "csv-newlines",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.216
+    },
+    {
+      "project": "sqlite-utils",
+      "version": "4.2.2",
+      "case": "sqlite-smoke",
+      "issue": null,
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 4,
+        "observations": 2,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "rows-min",
+            "kind": "value_min",
+            "event": "rows",
+            "limit": 1
+          },
+          {
+            "id": "rows-max",
+            "kind": "value_max",
+            "event": "rows",
+            "limit": 1
+          },
+          {
+            "id": "value-min",
+            "kind": "value_min",
+            "event": "value",
+            "limit": 15
+          },
+          {
+            "id": "value-max",
+            "kind": "value_max",
+            "event": "value",
+            "limit": 15
+          }
+        ],
+        "events": [
+          {
+            "name": "rows",
+            "entity": "sqlite-smoke",
+            "value": 1
+          },
+          {
+            "name": "value",
+            "entity": "sqlite-smoke",
+            "value": 15
+          }
+        ]
+      },
+      "verification_ms": 1.518
+    },
+    {
+      "project": "ruff",
+      "version": "0.4.8",
+      "case": "ruff-idempotence",
+      "issue": "https://github.com/astral-sh/ruff/issues/11724",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 8,
+        "observations": 4,
+        "findings": [
+          {
+            "rule": "changed_on_second_pass-max",
+            "entity": "ruff-idempotence",
+            "index": 0,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "ruff-idempotence",
+            "value": 1
+          },
+          {
+            "name": "first_exit",
+            "entity": "ruff-idempotence",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "ruff-idempotence",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "ruff-idempotence",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.208
+    },
+    {
+      "project": "ruff",
+      "version": "0.4.8",
+      "case": "ruff-smoke",
+      "issue": null,
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "ruff-smoke",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "ruff-smoke",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "ruff-smoke",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "ruff-smoke",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.455
+    },
+    {
+      "project": "ruff",
+      "version": "0.4.9",
+      "case": "ruff-idempotence",
+      "issue": "https://github.com/astral-sh/ruff/issues/11724",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "ruff-idempotence",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "ruff-idempotence",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "ruff-idempotence",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "ruff-idempotence",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.219
+    },
+    {
+      "project": "ruff",
+      "version": "0.4.9",
+      "case": "ruff-smoke",
+      "issue": null,
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "ruff-smoke",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "ruff-smoke",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "ruff-smoke",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "ruff-smoke",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.105
+    },
+    {
+      "project": "black",
+      "version": "25.11.0",
+      "case": "black-fmt-block",
+      "issue": "https://github.com/psf/black/issues/4841",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 8,
+        "observations": 4,
+        "findings": [
+          {
+            "rule": "first_exit-max",
+            "entity": "black-fmt-block",
+            "index": 1,
+            "message": "value above maximum"
+          },
+          {
+            "rule": "second_exit-max",
+            "entity": "black-fmt-block",
+            "index": 2,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "black-fmt-block",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "black-fmt-block",
+            "value": 123
+          },
+          {
+            "name": "second_exit",
+            "entity": "black-fmt-block",
+            "value": 123
+          },
+          {
+            "name": "valid_output",
+            "entity": "black-fmt-block",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.983
+    },
+    {
+      "project": "black",
+      "version": "25.11.0",
+      "case": "black-fmt-skip",
+      "issue": "https://github.com/psf/black/issues/4731",
+      "expected_verdict": "fail",
+      "direct_assertion": "fail",
+      "verifier": {
+        "schema": 1,
+        "verdict": "fail",
+        "checked": 8,
+        "observations": 4,
+        "findings": [
+          {
+            "rule": "first_exit-max",
+            "entity": "black-fmt-skip",
+            "index": 1,
+            "message": "value above maximum"
+          },
+          {
+            "rule": "second_exit-max",
+            "entity": "black-fmt-skip",
+            "index": 2,
+            "message": "value above maximum"
+          }
+        ],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "black-fmt-skip",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "black-fmt-skip",
+            "value": 123
+          },
+          {
+            "name": "second_exit",
+            "entity": "black-fmt-skip",
+            "value": 123
+          },
+          {
+            "name": "valid_output",
+            "entity": "black-fmt-skip",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 2.786
+    },
+    {
+      "project": "black",
+      "version": "25.11.0",
+      "case": "black-smoke",
+      "issue": null,
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "black-smoke",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "black-smoke",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "black-smoke",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "black-smoke",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.106
+    },
+    {
+      "project": "black",
+      "version": "25.12.0",
+      "case": "black-fmt-block",
+      "issue": "https://github.com/psf/black/issues/4841",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "black-fmt-block",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "black-fmt-block",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "black-fmt-block",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "black-fmt-block",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.075
+    },
+    {
+      "project": "black",
+      "version": "25.12.0",
+      "case": "black-fmt-skip",
+      "issue": "https://github.com/psf/black/issues/4731",
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "black-fmt-skip",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "black-fmt-skip",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "black-fmt-skip",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "black-fmt-skip",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.681
+    },
+    {
+      "project": "black",
+      "version": "25.12.0",
+      "case": "black-smoke",
+      "issue": null,
+      "expected_verdict": "pass",
+      "direct_assertion": "pass",
+      "verifier": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "first_exit-min",
+            "kind": "value_min",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "first_exit-max",
+            "kind": "value_max",
+            "event": "first_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-min",
+            "kind": "value_min",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "second_exit-max",
+            "kind": "value_max",
+            "event": "second_exit",
+            "limit": 0
+          },
+          {
+            "id": "valid_output-min",
+            "kind": "value_min",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "valid_output-max",
+            "kind": "value_max",
+            "event": "valid_output",
+            "limit": 1
+          },
+          {
+            "id": "changed_on_second_pass-min",
+            "kind": "value_min",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          },
+          {
+            "id": "changed_on_second_pass-max",
+            "kind": "value_max",
+            "event": "changed_on_second_pass",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "changed_on_second_pass",
+            "entity": "black-smoke",
+            "value": 0
+          },
+          {
+            "name": "first_exit",
+            "entity": "black-smoke",
+            "value": 0
+          },
+          {
+            "name": "second_exit",
+            "entity": "black-smoke",
+            "value": 0
+          },
+          {
+            "name": "valid_output",
+            "entity": "black-smoke",
+            "value": 1
+          }
+        ]
+      },
+      "verification_ms": 1.196
+    }
+  ]
+}

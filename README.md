@@ -130,13 +130,32 @@ python3 -m unittest discover -s tests -v
 - Phase 2: finite graph exploration and shortest counterexamples.
 - Phase 3: local MCP transport, agent skill, installer and CI.
 - Phase 4: explicit Python/TypeScript recorders, observed event multiset diff, generated MCP configuration, and native end-to-end adapter tests. Automated recording/replay capsules and broader differential execution remain planned.
-- Phase 5 screening: reproducible executed toy-workflow benchmark (`python3 benchmarks/screen.py` after building). Independent applications, competitor comparisons and external developer feedback remain required before broader framework development.
+- Phase 5 screening: reproducible executed toy-workflow benchmark (`python3 benchmarks/screen.py` after building). Followed by Phase 6 historical regression validation on real upstream releases.
 
 The current BFS is implemented in Blood and is bounded to explicit state graphs. It does not claim to formally verify arbitrary programs or automatically model external systems.
 
 ## Screening benchmark
 
 Run `python3 benchmarks/screen.py --binary ./bloodproof`. It executes five small instrumented example workflows, ten values per workflow, with both a deliberately broken and corrected implementation. It measures 100 independent CLI invocations with generated input documents. This is an initial screening suite, not a benchmark of independent real-world defects, competing tools, or developer adoption. On a local Linux x86-64 run, the suite detected 50/50 deliberately seeded failures and passed 50/50 corrected cases (median subprocess plus verification time approximately 1.03 ms). Timing is environment-specific.
+
+## Real open-source application benchmark
+
+Phase 6 validates 11 documented regressions in unmodified released versions of
+**sqlite-utils, Ruff and Black**. All 11 older-release defects were flagged,
+and all 17 fixed-release or smoke checks passed. All 28 verdicts matched
+ordinary direct assertions; this is not a claim of superiority or new bug
+discovery. The probes are project-specific, and external developer validation
+remains pending.
+
+```sh
+python3 benchmarks/oss/run.py --binary ./bloodproof \
+  --cache /tmp/bloodproof-oss-packages --install
+```
+
+See [the reproducible benchmark, issue links and limitations](benchmarks/oss/README.md)
+and [the recorded verification evidence](benchmarks/oss/evidence.json).
+The benchmark downloads pinned historical releases into an isolated cache;
+it requires no AI subscription or service accounts.
 
 ## License
 
