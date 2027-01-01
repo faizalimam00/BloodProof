@@ -115,7 +115,7 @@ pub fn evaluate(input: Input) -> Report {
                 findings.push(Finding { rule: r.id.clone(), entity: e.entity.clone(), index: i.to_i64(), message: move message })
             }
         }
-        if !matched { uncovered.push(r.id.clone()) }
+        if !matched && !(r.kind == "forbid" && input.complete && !input.events.is_empty()) { uncovered.push(r.id.clone()) }
     }
     let verdict = if !findings.is_empty() { "fail" } else if !input.complete || !uncovered.is_empty() { "inconclusive" } else { "pass" }
     Report { schema: 1, verdict: verdict.clone(), checked: input.rules.len(), observations: input.events.len(), findings: move findings, uncovered: move uncovered }
@@ -222,4 +222,9 @@ test "positive violation on partial trace" {
 
 test "malformed JSON invalid" {
     assert verify_text("{").verdict == "invalid"
+}
+
+test "forbidden absent in complete observation window" {
+    let r = verify_text("{\"schema\":1,\"complete\":true,\"rules\":[{\"id\":\"locked\",\"kind\":\"forbid\",\"event\":\"locked_write\"}],\"events\":[{\"name\":\"checked\",\"entity\":\"a\"}]}")
+    assert r.verdict == "pass"
 }

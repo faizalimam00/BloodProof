@@ -8,6 +8,14 @@ BloodProof is an experimental, local-first verification CLI written in [Blood](h
 
 ## Quick start
 
+With Git and supported Clang already installed, bootstrap in one line:
+
+```sh
+git clone https://github.com/faizalimam00/BloodProof.git && cd BloodProof && sh scripts/bootstrap.sh
+```
+
+Bootstrap downloads the pinned upstream Blood installer only if needed, builds the verifier and prints MCP configuration. It does not modify the AI client's settings. Inspect scripts first if you prefer manual installation below.
+
 Requirements: macOS Apple Silicon or Linux x86-64/arm64 supported by Blood, Clang 16+ (18+ on Linux arm64), Git, and Python 3 only if using MCP.
 
 ```sh
@@ -82,7 +90,7 @@ Each rule applies separately to each entity. Event array order is observed order
 | value_min | Event value must be >= limit. |
 | value_max | Event value must be <= limit. |
 
-Event value defaults to 0; emit an explicit numeric value for value rules. A partial trace cannot establish an absence; set complete=true only for the relevant closed observation window. Unexercised rules produce an inconclusive result rather than a vacuous pass. Positive observed violations such as duplicate charges can fail on partial traces. The tool does not automatically collect traces. Use the small explicit recorders in `integrations/python/bloodproof_trace.py` or `integrations/typescript/bloodproof_trace.ts` to emit observations during tests.
+Event value defaults to 0; emit an explicit numeric value for value rules. A partial trace cannot establish an absence; set complete=true only for the relevant closed observation window. Unexercised rules produce an inconclusive result rather than a vacuous pass, except an absent forbidden event in an explicitly complete, nonempty observation window. Positive observed violations such as duplicate charges can fail on partial traces. The tool does not automatically collect traces. Use the small explicit recorders in `integrations/python/bloodproof_trace.py` or `integrations/typescript/bloodproof_trace.ts` to emit observations during tests.
 
 ## Finite-state exploration
 
@@ -122,9 +130,13 @@ python3 -m unittest discover -s tests -v
 - Phase 2: finite graph exploration and shortest counterexamples.
 - Phase 3: local MCP transport, agent skill, installer and CI.
 - Phase 4: explicit Python/TypeScript recorders, observed event multiset diff, generated MCP configuration, and native end-to-end adapter tests. Automated recording/replay capsules and broader differential execution remain planned.
-- Phase 5 (planned): benchmark across independent applications and external developer feedback before broader framework development.
+- Phase 5 screening: reproducible executed toy-workflow benchmark (`python3 benchmarks/screen.py` after building). Independent applications, competitor comparisons and external developer feedback remain required before broader framework development.
 
 The current BFS is implemented in Blood and is bounded to explicit state graphs. It does not claim to formally verify arbitrary programs or automatically model external systems.
+
+## Screening benchmark
+
+Run `python3 benchmarks/screen.py --binary ./bloodproof`. It executes five small instrumented example workflows, ten values per workflow, with both a deliberately broken and corrected implementation. It measures 100 independent CLI invocations with generated input documents. This is an initial screening suite, not a benchmark of independent real-world defects, competing tools, or developer adoption. On a local Linux x86-64 run, the suite detected 50/50 deliberately seeded failures and passed 50/50 corrected cases (median subprocess plus verification time approximately 1.03 ms). Timing is environment-specific.
 
 ## License
 

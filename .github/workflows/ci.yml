@@ -41,6 +41,8 @@ jobs:
           test "$code" = 1
       - name: MCP adapter tests
         run: python3 -m unittest discover -s tests -v
+      - name: Screening benchmark
+        run: python3 benchmarks/screen.py --binary ./bloodproof
       - uses: actions/upload-artifact@v4
         with:
           name: bloodproof-linux-x86_64
