@@ -66,6 +66,13 @@ jobs:
       - name: Real upstream regression benchmark
         run: |
           python3 benchmarks/oss/run.py --binary ./bloodproof --cache "$RUNNER_TEMP/bloodproof-oss" --install --output "$RUNNER_TEMP/oss-evidence.json"
+      - name: Paired repair pilot release preflight (no agent calls)
+        run: |
+          python3 benchmarks/agents/run.py --cache "$RUNNER_TEMP/agent-packages" --workspace "$RUNNER_TEMP/agent-pilot" prepare --install
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloodproof-agent-preflight
+          path: ${{ runner.temp }}/agent-pilot/preflight.json
       - uses: actions/upload-artifact@v4
         with:
           name: bloodproof-project-evidence

@@ -1,0 +1,368 @@
+[
+  {
+    "id": "click-typed-flags",
+    "package": "click",
+    "old": "8.2.0",
+    "fixed": "8.2.1",
+    "issue": "https://github.com/pallets/click/issues/2897",
+    "task": "Fix typed boolean options: explicitly supplying a boolean flag must switch the value as intended, without breaking ordinary flag defaults or other flag types. Modify only the click package.",
+    "cases": [
+      {
+        "id": "explicit-bool",
+        "public": true,
+        "target": true,
+        "op": "flag",
+        "args": [
+          "--flag"
+        ],
+        "options": {
+          "type": "BOOL",
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 1
+      },
+      {
+        "id": "default-bool",
+        "public": true,
+        "target": false,
+        "op": "flag",
+        "args": [],
+        "options": {
+          "type": "BOOL",
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 0
+      },
+      {
+        "id": "implicit-flag",
+        "public": true,
+        "target": false,
+        "op": "flag",
+        "args": [
+          "--flag"
+        ],
+        "options": {
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 1
+      },
+      {
+        "id": "python-bool",
+        "public": false,
+        "target": true,
+        "op": "flag",
+        "args": [
+          "--flag"
+        ],
+        "options": {
+          "type": "bool",
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 1
+      },
+      {
+        "id": "typed-string",
+        "public": false,
+        "target": true,
+        "op": "flag",
+        "args": [
+          "--flag"
+        ],
+        "options": {
+          "type": "str",
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 3
+      },
+      {
+        "id": "true-default",
+        "public": false,
+        "target": false,
+        "op": "flag",
+        "args": [],
+        "options": {
+          "default": true,
+          "is_flag": true
+        },
+        "expected": 1
+      },
+      {
+        "id": "true-toggle",
+        "public": false,
+        "target": false,
+        "op": "flag",
+        "args": [
+          "--flag"
+        ],
+        "options": {
+          "default": true,
+          "is_flag": true
+        },
+        "expected": 0
+      },
+      {
+        "id": "implicit-default",
+        "public": false,
+        "target": false,
+        "op": "flag",
+        "args": [],
+        "options": {
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 0
+      },
+      {
+        "id": "typed-string-absent",
+        "public": false,
+        "target": false,
+        "op": "flag",
+        "args": [],
+        "options": {
+          "type": "str",
+          "default": false,
+          "is_flag": true
+        },
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "packaging-invalid-version",
+    "package": "packaging",
+    "old": "25.0",
+    "fixed": "26.0",
+    "issue": "https://github.com/pypa/packaging/pull/932",
+    "task": "Make contains() on Specifier and SpecifierSet return False instead of raising for invalid non-version input to ordinary version constraints. Preserve meaningful matching and prerelease behavior. Modify only the packaging package.",
+    "cases": [
+      {
+        "id": "invalid-ge",
+        "public": true,
+        "target": true,
+        "op": "contains",
+        "specifier": ">=1.0",
+        "version": "not-a-version",
+        "expected": 0,
+        "set": false,
+        "kwargs": {}
+      },
+      {
+        "id": "valid-ge",
+        "public": true,
+        "target": false,
+        "op": "contains",
+        "specifier": ">=1.0",
+        "version": "2.0",
+        "expected": 1,
+        "set": false,
+        "kwargs": {}
+      },
+      {
+        "id": "valid-lt",
+        "public": true,
+        "target": false,
+        "op": "contains",
+        "specifier": ">=1.0",
+        "version": "0.9",
+        "expected": 0,
+        "set": false,
+        "kwargs": {}
+      },
+      {
+        "id": "invalid-eq",
+        "public": false,
+        "target": true,
+        "op": "contains",
+        "specifier": "==1.0",
+        "version": "banana",
+        "expected": 0,
+        "set": false,
+        "kwargs": {}
+      },
+      {
+        "id": "invalid-set",
+        "public": false,
+        "target": true,
+        "op": "contains",
+        "specifier": ">=1.0,<3",
+        "version": "garbage",
+        "expected": 0,
+        "set": true,
+        "kwargs": {}
+      },
+      {
+        "id": "invalid-ne",
+        "public": false,
+        "target": true,
+        "op": "contains",
+        "specifier": "!=1.0",
+        "version": "bad",
+        "expected": 0,
+        "set": false,
+        "kwargs": {}
+      },
+      {
+        "id": "valid-set",
+        "public": false,
+        "target": false,
+        "op": "contains",
+        "specifier": ">=1.0,<3",
+        "version": "2.2",
+        "expected": 1,
+        "set": true,
+        "kwargs": {}
+      },
+      {
+        "id": "exclude-equal",
+        "public": false,
+        "target": false,
+        "op": "contains",
+        "specifier": "!=1.0",
+        "version": "1.0",
+        "expected": 0,
+        "set": false,
+        "kwargs": {}
+      },
+      {
+        "id": "prerelease-excluded",
+        "public": false,
+        "target": false,
+        "op": "contains",
+        "specifier": ">=1.0",
+        "version": "1.1rc1",
+        "expected": 0,
+        "set": false,
+        "kwargs": {
+          "prereleases": false
+        }
+      },
+      {
+        "id": "prerelease-included",
+        "public": false,
+        "target": false,
+        "op": "contains",
+        "specifier": ">=1.0",
+        "version": "1.1rc1",
+        "expected": 1,
+        "set": false,
+        "kwargs": {
+          "prereleases": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "packaging-marker-extra",
+    "package": "packaging",
+    "old": "25.0",
+    "fixed": "26.0",
+    "issue": "https://github.com/pypa/packaging/issues/938",
+    "task": "Extra names in environment markers are identifiers, not versions. Compare normalized extra names as identifiers even when they look numeric. Preserve version comparison for python_version and normal extra comparisons. Modify only the packaging package.",
+    "cases": [
+      {
+        "id": "extra-numeric",
+        "public": true,
+        "target": true,
+        "op": "marker",
+        "marker": "extra == \"2025.1\"",
+        "environment": {
+          "extra": "2025.01"
+        },
+        "expected": 0
+      },
+      {
+        "id": "extra-normalized",
+        "public": true,
+        "target": false,
+        "op": "marker",
+        "marker": "extra == \"foo-bar\"",
+        "environment": {
+          "extra": "foo_bar"
+        },
+        "expected": 1
+      },
+      {
+        "id": "py-version",
+        "public": true,
+        "target": false,
+        "op": "marker",
+        "marker": "python_version >= \"3.10\"",
+        "environment": {
+          "python_version": "3.11"
+        },
+        "expected": 1
+      },
+      {
+        "id": "extra-invalid-version",
+        "public": false,
+        "target": true,
+        "op": "marker",
+        "marker": "extra == \"1.0\"",
+        "environment": {
+          "extra": "1.0.0"
+        },
+        "expected": 0
+      },
+      {
+        "id": "extra-unequal",
+        "public": false,
+        "target": true,
+        "op": "marker",
+        "marker": "extra != \"2025.1\"",
+        "environment": {
+          "extra": "2025.01"
+        },
+        "expected": 1
+      },
+      {
+        "id": "extra-equal",
+        "public": false,
+        "target": false,
+        "op": "marker",
+        "marker": "extra == \"2025.1\"",
+        "environment": {
+          "extra": "2025.1"
+        },
+        "expected": 1
+      },
+      {
+        "id": "extra-other",
+        "public": false,
+        "target": false,
+        "op": "marker",
+        "marker": "extra == \"foo\"",
+        "environment": {
+          "extra": "bar"
+        },
+        "expected": 0
+      },
+      {
+        "id": "py-less",
+        "public": false,
+        "target": false,
+        "op": "marker",
+        "marker": "python_version < \"3.10\"",
+        "environment": {
+          "python_version": "3.9"
+        },
+        "expected": 1
+      },
+      {
+        "id": "py-not-less",
+        "public": false,
+        "target": false,
+        "op": "marker",
+        "marker": "python_version < \"3.10\"",
+        "environment": {
+          "python_version": "3.11"
+        },
+        "expected": 0
+      }
+    ]
+  }
+]

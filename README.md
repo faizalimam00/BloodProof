@@ -141,6 +141,7 @@ superiority to conventional tests.
 | [HTTPX bug candidate](benchmarks/discovery/README.md) | 26/57 input variants initially failed; 57/57 passed after a local patch; 831 existing model tests and 5 new tests passed |
 | [HTTPX project integration](benchmarks/project/README.md) | Missing-test experiment flagged despite pytest returning success |
 | [Real-application replay](benchmarks/replay/README.md) — sqlite-utils, HTTPX | Both stable replays passed; both affected runs passed coarse checks but failed replay (8 and 60 changed event tuples) |
+| [Paired agent repair pilot](benchmarks/agents/README.md) — Click, Packaging | Six agents; 0 new regressions in either arm; control 10/10 target cases vs BloodProof 9/10 |
 | [Screening benchmark](benchmarks/screen.py) | 50/50 seeded failures detected; 50/50 corrected examples passed |
 
 The HTTPX candidate was independently reproduced. Novelty and upstream

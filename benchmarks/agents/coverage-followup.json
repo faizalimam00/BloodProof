@@ -1,0 +1,106 @@
+{
+  "kind": "posthoc-coverage-diagnostic-not-agent-trial",
+  "added_case": "typed-string",
+  "record": {
+    "schema": 1,
+    "verdict": "pass",
+    "config_sha256": "5e2189ba4ea8d980e3205a5cef89e8ea3715a75c3bcb7e90d42f79497edfcf58",
+    "baseline_used": false,
+    "source_guard_used": false,
+    "checks": [
+      {
+        "id": "expanded-coverage",
+        "kind": "trace",
+        "exit_code": 0,
+        "duration_ms": 164,
+        "verdict": "pass",
+        "native": {
+          "schema": 1,
+          "verdict": "pass",
+          "checked": 1,
+          "observations": 5,
+          "findings": [],
+          "uncovered": []
+        },
+        "trace_sha256": "0bd762c00d392a9fae4aeafea5c6ac73cd9e6f7dca1cf34763e9c8c1bdd86661"
+      }
+    ],
+    "repeated_checks": [
+      {
+        "id": "expanded-coverage",
+        "verdict": "pass"
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "expanded-coverage",
+        "verdict": "pass",
+        "native": {
+          "schema": 1,
+          "verdict": "pass",
+          "changes": [],
+          "reason": "observed event sequences match",
+          "order_checked": true,
+          "first_order_mismatch": -1
+        }
+      }
+    ],
+    "capsule_written": true,
+    "capsule_sha256": "a56b884d1436d7d8d9ef30b74a32e020843a4ee04b14794df8a8f199dd82eec5"
+  },
+  "candidate_replay": {
+    "schema": 1,
+    "verdict": "fail",
+    "config_sha256": "5e2189ba4ea8d980e3205a5cef89e8ea3715a75c3bcb7e90d42f79497edfcf58",
+    "baseline_used": false,
+    "source_guard_used": false,
+    "checks": [
+      {
+        "id": "expanded-coverage",
+        "kind": "trace",
+        "exit_code": 0,
+        "duration_ms": 165,
+        "verdict": "pass",
+        "native": {
+          "schema": 1,
+          "verdict": "pass",
+          "checked": 1,
+          "observations": 5,
+          "findings": [],
+          "uncovered": []
+        },
+        "trace_sha256": "f9b8e8f0fb31f4800585f7c30c8f224b30cb0b84f813ea53839a0af992817be6"
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "expanded-coverage",
+        "verdict": "fail",
+        "native": {
+          "schema": 1,
+          "verdict": "fail",
+          "changes": [
+            {
+              "event": "outcome",
+              "entity": "typed-string",
+              "value": 3,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "event": "outcome",
+              "entity": "typed-string",
+              "value": 2,
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "reason": "unexpected observed event count or value change",
+          "order_checked": true,
+          "first_order_mismatch": 4
+        }
+      }
+    ],
+    "capsule_sha256": "a56b884d1436d7d8d9ef30b74a32e020843a4ee04b14794df8a8f199dd82eec5"
+  }
+}

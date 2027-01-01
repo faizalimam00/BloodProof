@@ -1,0 +1,27 @@
+--- a/packaging/markers.py
++++ b/packaging/markers.py
+@@ -177,8 +177,11 @@
+ }
+ 
+ 
+-def _eval_op(lhs: str, op: Op, rhs: str | AbstractSet[str]) -> bool:
+-    if isinstance(rhs, str):
++def _eval_op(
++    lhs: str, op: Op, rhs: str | AbstractSet[str], *, key: str
++) -> bool:
++    # Extra names are normalized identifiers, not versions.
++    if key != "extra" and isinstance(rhs, str):
+         try:
+             spec = Specifier("".join([op.serialize(), rhs]))
+         except InvalidSpecifier:
+@@ -236,7 +239,9 @@
+                 rhs_value = environment[environment_key]
+             assert isinstance(lhs_value, str), "lhs must be a string"
+             lhs_value, rhs_value = _normalize(lhs_value, rhs_value, key=environment_key)
+-            groups[-1].append(_eval_op(lhs_value, op, rhs_value))
++            groups[-1].append(
++                _eval_op(lhs_value, op, rhs_value, key=environment_key)
++            )
+         else:
+             assert marker in ["and", "or"]
+             if marker == "or":

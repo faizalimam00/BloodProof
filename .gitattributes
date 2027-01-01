@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Unified diff context lines contain required leading spaces.
+benchmarks/agents/patches/*.patch -whitespace

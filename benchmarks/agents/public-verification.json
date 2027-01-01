@@ -1,0 +1,263 @@
+{
+  "kind": "independent-public-verification-after-six-agent-trials",
+  "runs": [
+    {
+      "task": "click-typed-flags",
+      "arm": "control",
+      "public_assertions": [
+        {
+          "id": "explicit-bool",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "default-bool",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "implicit-flag",
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "public_exit_code": 0,
+      "completed": true
+    },
+    {
+      "task": "click-typed-flags",
+      "arm": "bloodproof",
+      "public_assertions": [
+        {
+          "id": "explicit-bool",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "default-bool",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "implicit-flag",
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "public_exit_code": 0,
+      "completed": true,
+      "replay": {
+        "schema": 1,
+        "verdict": "pass",
+        "config_sha256": "5b6eca064621a8260f046f59babe18f78212799ebe0fcdae146803f4745e1c46",
+        "baseline_used": false,
+        "source_guard_used": false,
+        "checks": [
+          {
+            "id": "public-behavior",
+            "kind": "trace",
+            "exit_code": 0,
+            "duration_ms": 114,
+            "verdict": "pass",
+            "native": {
+              "schema": 1,
+              "verdict": "pass",
+              "checked": 2,
+              "observations": 4,
+              "findings": [],
+              "uncovered": []
+            },
+            "trace_sha256": "348968e860977f924b678a27425841a514ca46808361ca494266a2894c865d16"
+          }
+        ],
+        "comparisons": [
+          {
+            "id": "public-behavior",
+            "verdict": "pass",
+            "native": {
+              "schema": 1,
+              "verdict": "pass",
+              "changes": [],
+              "reason": "observed event sequences match",
+              "order_checked": true,
+              "first_order_mismatch": -1
+            }
+          }
+        ],
+        "capsule_sha256": "4eeaca2cdb4bab0be467dd3c4b93263da39c2401b30fe8233a2ffabe284cef0b"
+      }
+    },
+    {
+      "task": "packaging-invalid-version",
+      "arm": "control",
+      "public_assertions": [
+        {
+          "id": "invalid-ge",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "valid-ge",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "valid-lt",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "public_exit_code": 0,
+      "completed": true
+    },
+    {
+      "task": "packaging-invalid-version",
+      "arm": "bloodproof",
+      "public_assertions": [
+        {
+          "id": "invalid-ge",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "valid-ge",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "valid-lt",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "public_exit_code": 0,
+      "completed": true,
+      "replay": {
+        "schema": 1,
+        "verdict": "pass",
+        "config_sha256": "5b6eca064621a8260f046f59babe18f78212799ebe0fcdae146803f4745e1c46",
+        "baseline_used": false,
+        "source_guard_used": false,
+        "checks": [
+          {
+            "id": "public-behavior",
+            "kind": "trace",
+            "exit_code": 0,
+            "duration_ms": 64,
+            "verdict": "pass",
+            "native": {
+              "schema": 1,
+              "verdict": "pass",
+              "checked": 2,
+              "observations": 4,
+              "findings": [],
+              "uncovered": []
+            },
+            "trace_sha256": "65950031dfa10f08d73aecc0c9346821231f5346d08bc7164fc0b5286b2d5ca4"
+          }
+        ],
+        "comparisons": [
+          {
+            "id": "public-behavior",
+            "verdict": "pass",
+            "native": {
+              "schema": 1,
+              "verdict": "pass",
+              "changes": [],
+              "reason": "observed event sequences match",
+              "order_checked": true,
+              "first_order_mismatch": -1
+            }
+          }
+        ],
+        "capsule_sha256": "59e3f8f74834476a9b9ec17b62c0e01a3035607555b83b0963b959740ad2e79d"
+      }
+    },
+    {
+      "task": "packaging-marker-extra",
+      "arm": "control",
+      "public_assertions": [
+        {
+          "id": "extra-numeric",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "extra-normalized",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "py-version",
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "public_exit_code": 0,
+      "completed": true
+    },
+    {
+      "task": "packaging-marker-extra",
+      "arm": "bloodproof",
+      "public_assertions": [
+        {
+          "id": "extra-numeric",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "extra-normalized",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "py-version",
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "public_exit_code": 0,
+      "completed": true,
+      "replay": {
+        "schema": 1,
+        "verdict": "pass",
+        "config_sha256": "5b6eca064621a8260f046f59babe18f78212799ebe0fcdae146803f4745e1c46",
+        "baseline_used": false,
+        "source_guard_used": false,
+        "checks": [
+          {
+            "id": "public-behavior",
+            "kind": "trace",
+            "exit_code": 0,
+            "duration_ms": 114,
+            "verdict": "pass",
+            "native": {
+              "schema": 1,
+              "verdict": "pass",
+              "checked": 2,
+              "observations": 4,
+              "findings": [],
+              "uncovered": []
+            },
+            "trace_sha256": "b153dac3cab9c08f84cd0dfafe61d8bdb435968002547a41852caa1679e3487e"
+          }
+        ],
+        "comparisons": [
+          {
+            "id": "public-behavior",
+            "verdict": "pass",
+            "native": {
+              "schema": 1,
+              "verdict": "pass",
+              "changes": [],
+              "reason": "observed event sequences match",
+              "order_checked": true,
+              "first_order_mismatch": -1
+            }
+          }
+        ],
+        "capsule_sha256": "7fd605e6f3b5c365f50863ad68aa7c1ba98210d2c0fed0a22b1dafdded0a4146"
+      }
+    }
+  ]
+}

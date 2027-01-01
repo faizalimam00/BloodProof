@@ -1,0 +1,36 @@
+--- a/packaging/specifiers.py
++++ b/packaging/specifiers.py
+@@ -16,7 +16,7 @@
+ from typing import Callable, Iterable, Iterator, TypeVar, Union
+ 
+ from .utils import canonicalize_version
+-from .version import Version
++from .version import InvalidVersion, Version
+ 
+ UnparsedVersion = Union[Version, str]
+ UnparsedVersionVar = TypeVar("UnparsedVersionVar", bound=UnparsedVersion)
+@@ -549,7 +549,10 @@
+ 
+         # Normalize item to a Version, this allows us to have a shortcut for
+         # "2.0" in Specifier(">=2")
+-        normalized_item = _coerce_version(item)
++        try:
++            normalized_item = _coerce_version(item)
++        except (InvalidVersion, TypeError):
++            return False
+ 
+         # Determine if we should be supporting prereleases in this specifier
+         # or not, if we do not support prereleases than we can short circuit
+@@ -912,8 +915,10 @@
+         True
+         """
+         # Ensure that our item is a Version instance.
+-        if not isinstance(item, Version):
+-            item = Version(item)
++        try:
++            item = _coerce_version(item)
++        except (InvalidVersion, TypeError):
++            return False
+ 
+         # Determine if we're forcing a prerelease or not, if we're not forcing
+         # one for this particular filter call, then we'll use whatever the

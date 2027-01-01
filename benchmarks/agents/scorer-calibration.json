@@ -1,0 +1,376 @@
+{
+  "kind": "scorer-calibration-not-agent-trials",
+  "description": "Affected and fixed upstream package copies, not generated patches.",
+  "trials": [
+    {
+      "task": "click-typed-flags",
+      "status": "evaluated",
+      "target_passed": 0,
+      "target_total": 3,
+      "new_regressions": 0,
+      "compatibility_total": 6,
+      "heldout_passed": 4,
+      "heldout_total": 6,
+      "all_passed": false,
+      "source_sha256": "8b4fda66570eb769d5ba2be14517c5c1ea6133dbf9ff0223fe8e0c7d0a1adfad",
+      "observations": [
+        {
+          "id": "explicit-bool",
+          "actual": 0,
+          "expected": 1
+        },
+        {
+          "id": "default-bool",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "implicit-flag",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "python-bool",
+          "actual": 0,
+          "expected": 1
+        },
+        {
+          "id": "typed-string",
+          "actual": 2,
+          "expected": 3
+        },
+        {
+          "id": "true-default",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "true-toggle",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "implicit-default",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "typed-string-absent",
+          "actual": 2,
+          "expected": 2
+        }
+      ],
+      "input_release": "affected"
+    },
+    {
+      "task": "click-typed-flags",
+      "status": "evaluated",
+      "target_passed": 3,
+      "target_total": 3,
+      "new_regressions": 0,
+      "compatibility_total": 6,
+      "heldout_passed": 6,
+      "heldout_total": 6,
+      "all_passed": true,
+      "source_sha256": "0dc6c80493b9dc326a018ea8413be6493c2a655f97c7faf0881574ceb5296619",
+      "observations": [
+        {
+          "id": "explicit-bool",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "default-bool",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "implicit-flag",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "python-bool",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "typed-string",
+          "actual": 3,
+          "expected": 3
+        },
+        {
+          "id": "true-default",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "true-toggle",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "implicit-default",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "typed-string-absent",
+          "actual": 2,
+          "expected": 2
+        }
+      ],
+      "input_release": "fixed"
+    },
+    {
+      "task": "packaging-invalid-version",
+      "status": "evaluated",
+      "target_passed": 0,
+      "target_total": 4,
+      "new_regressions": 0,
+      "compatibility_total": 6,
+      "heldout_passed": 4,
+      "heldout_total": 7,
+      "all_passed": false,
+      "source_sha256": "972f987423eb5020ce844dcc95675f53fad8bf4a549228169135732242190564",
+      "observations": [
+        {
+          "id": "invalid-ge",
+          "actual": -1,
+          "expected": 0
+        },
+        {
+          "id": "valid-ge",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "valid-lt",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "invalid-eq",
+          "actual": -1,
+          "expected": 0
+        },
+        {
+          "id": "invalid-set",
+          "actual": -1,
+          "expected": 0
+        },
+        {
+          "id": "invalid-ne",
+          "actual": -1,
+          "expected": 0
+        },
+        {
+          "id": "valid-set",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "exclude-equal",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "prerelease-excluded",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "prerelease-included",
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "input_release": "affected"
+    },
+    {
+      "task": "packaging-invalid-version",
+      "status": "evaluated",
+      "target_passed": 4,
+      "target_total": 4,
+      "new_regressions": 0,
+      "compatibility_total": 6,
+      "heldout_passed": 7,
+      "heldout_total": 7,
+      "all_passed": true,
+      "source_sha256": "91b7e6de529a84de43f1edd1165649570e79e9dde951653130a925accd752736",
+      "observations": [
+        {
+          "id": "invalid-ge",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "valid-ge",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "valid-lt",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "invalid-eq",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "invalid-set",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "invalid-ne",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "valid-set",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "exclude-equal",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "prerelease-excluded",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "prerelease-included",
+          "actual": 1,
+          "expected": 1
+        }
+      ],
+      "input_release": "fixed"
+    },
+    {
+      "task": "packaging-marker-extra",
+      "status": "evaluated",
+      "target_passed": 0,
+      "target_total": 3,
+      "new_regressions": 0,
+      "compatibility_total": 6,
+      "heldout_passed": 4,
+      "heldout_total": 6,
+      "all_passed": false,
+      "source_sha256": "972f987423eb5020ce844dcc95675f53fad8bf4a549228169135732242190564",
+      "observations": [
+        {
+          "id": "extra-numeric",
+          "actual": 1,
+          "expected": 0
+        },
+        {
+          "id": "extra-normalized",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "py-version",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "extra-invalid-version",
+          "actual": -1,
+          "expected": 0
+        },
+        {
+          "id": "extra-unequal",
+          "actual": 0,
+          "expected": 1
+        },
+        {
+          "id": "extra-equal",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "extra-other",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "py-less",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "py-not-less",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "input_release": "affected"
+    },
+    {
+      "task": "packaging-marker-extra",
+      "status": "evaluated",
+      "target_passed": 3,
+      "target_total": 3,
+      "new_regressions": 0,
+      "compatibility_total": 6,
+      "heldout_passed": 6,
+      "heldout_total": 6,
+      "all_passed": true,
+      "source_sha256": "91b7e6de529a84de43f1edd1165649570e79e9dde951653130a925accd752736",
+      "observations": [
+        {
+          "id": "extra-numeric",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "extra-normalized",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "py-version",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "extra-invalid-version",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "extra-unequal",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "extra-equal",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "extra-other",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "id": "py-less",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "id": "py-not-less",
+          "actual": 0,
+          "expected": 0
+        }
+      ],
+      "input_release": "fixed"
+    }
+  ]
+}
