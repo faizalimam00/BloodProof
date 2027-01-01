@@ -157,6 +157,19 @@ and [the recorded verification evidence](benchmarks/oss/evidence.json).
 The benchmark downloads pinned historical releases into an isolated cache;
 it requires no AI subscription or service accounts.
 
+## Live application validation and discovery
+
+- [Live test harness](benchmarks/live/README.md): PostgreSQL, MongoDB,
+  SQLAlchemy, Pydantic, Starlette and HTTPX. Verified 14 contracts on 1,000
+  generated transactions and again on 10,000 actual public UCI retail invoice
+  lines (28/28 checks). Real local database processes, no mocks.
+- [HTTPX discovery experiment](benchmarks/discovery/README.md): a property
+  sweep found an empty-sequence mapping inconsistency in HTTPX 0.29.0 and an
+  unmodified upstream revision. One candidate bug, 26/57 failing input
+  variants, 57/57 passing with the local repair. All 831 existing model tests
+  and five new regression tests passed after the patch. Novelty and upstream
+  acceptance remain unverified. No claims of superiority or automatic repair.
+
 ## License
 
 MIT.

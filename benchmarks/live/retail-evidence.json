@@ -1,0 +1,1114 @@
+{
+  "versions": {
+    "PostgreSQL": "17.12 (Debian 17.12-0+deb13u1)",
+    "MongoDB": "7.0.16",
+    "psycopg": "3.3.11",
+    "pymongo": "4.20.3",
+    "sqlalchemy": "2.1.10",
+    "pydantic": "2.13.4",
+    "starlette": "1.6.0",
+    "httpx": "0.29.0"
+  },
+  "fixture": {
+    "kind": "UCI Online Retail public invoice lines",
+    "source": "https://archive.ics.uci.edu/dataset/352/online+retail",
+    "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "currency_unit": "GBP pence",
+    "selection": "first positive non-cancelled lines; stock code hashed to 32 buckets; no customer IDs",
+    "rows": 10000
+  },
+  "checks": 14,
+  "passed": 14,
+  "results": [
+    {
+      "project": "PostgreSQL",
+      "case": "aggregate-reconciliation",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "aggregate-reconciliation",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "aggregate-reconciliation",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "aggregate-reconciliation",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "aggregate-reconciliation",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.385
+    },
+    {
+      "project": "PostgreSQL",
+      "case": "indexed-reconciliation",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "indexed-reconciliation",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "indexed-reconciliation",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "indexed-reconciliation",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "indexed-reconciliation",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.363
+    },
+    {
+      "project": "PostgreSQL",
+      "case": "rollback",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "rollback",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "rollback",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "rollback",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "rollback",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.38
+    },
+    {
+      "project": "PostgreSQL",
+      "case": "idempotent-insert",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "rows-min",
+            "kind": "value_min",
+            "event": "rows",
+            "limit": 10000
+          },
+          {
+            "id": "rows-max",
+            "kind": "value_max",
+            "event": "rows",
+            "limit": 10000
+          }
+        ],
+        "events": [
+          {
+            "name": "rows",
+            "entity": "idempotent-insert",
+            "value": 10000
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.266
+    },
+    {
+      "project": "SQLAlchemy",
+      "case": "query-roundtrip",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "query-roundtrip",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "query-roundtrip",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "query-roundtrip",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "query-roundtrip",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.3
+    },
+    {
+      "project": "SQLAlchemy",
+      "case": "transaction-rollback",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "transaction-rollback",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "transaction-rollback",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "transaction-rollback",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "transaction-rollback",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.584
+    },
+    {
+      "project": "MongoDB",
+      "case": "aggregate-reconciliation",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "aggregate-reconciliation",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "aggregate-reconciliation",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "aggregate-reconciliation",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "aggregate-reconciliation",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.286
+    },
+    {
+      "project": "MongoDB",
+      "case": "indexed-reconciliation",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "indexed-reconciliation",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "indexed-reconciliation",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "indexed-reconciliation",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "indexed-reconciliation",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.412
+    },
+    {
+      "project": "MongoDB",
+      "case": "idempotent-upsert",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "rows-min",
+            "kind": "value_min",
+            "event": "rows",
+            "limit": 10000
+          },
+          {
+            "id": "rows-max",
+            "kind": "value_max",
+            "event": "rows",
+            "limit": 10000
+          }
+        ],
+        "events": [
+          {
+            "name": "rows",
+            "entity": "idempotent-upsert",
+            "value": 10000
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.68
+    },
+    {
+      "project": "MongoDB",
+      "case": "unchanged-update",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 32
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 10000
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 18546233
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "unchanged-update",
+            "value": 32
+          },
+          {
+            "name": "orders",
+            "entity": "unchanged-update",
+            "value": 10000
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "unchanged-update",
+            "value": 18546233
+          },
+          {
+            "name": "different_groups",
+            "entity": "unchanged-update",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.381
+    },
+    {
+      "project": "Pydantic",
+      "case": "json-roundtrip",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 4,
+        "observations": 2,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "rows-min",
+            "kind": "value_min",
+            "event": "rows",
+            "limit": 10000
+          },
+          {
+            "id": "rows-max",
+            "kind": "value_max",
+            "event": "rows",
+            "limit": 10000
+          },
+          {
+            "id": "different-min",
+            "kind": "value_min",
+            "event": "different",
+            "limit": 0
+          },
+          {
+            "id": "different-max",
+            "kind": "value_max",
+            "event": "different",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "rows",
+            "entity": "json-roundtrip",
+            "value": 10000
+          },
+          {
+            "name": "different",
+            "entity": "json-roundtrip",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.486
+    },
+    {
+      "project": "Pydantic",
+      "case": "invalid-quantity",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 2,
+        "observations": 1,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "rejected-min",
+            "kind": "value_min",
+            "event": "rejected",
+            "limit": 100
+          },
+          {
+            "id": "rejected-max",
+            "kind": "value_max",
+            "event": "rejected",
+            "limit": 100
+          }
+        ],
+        "events": [
+          {
+            "name": "rejected",
+            "entity": "invalid-quantity",
+            "value": 100
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.042
+    },
+    {
+      "project": "Starlette",
+      "case": "repeated-query-params",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 10,
+        "observations": 5,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "groups-min",
+            "kind": "value_min",
+            "event": "groups",
+            "limit": 5
+          },
+          {
+            "id": "groups-max",
+            "kind": "value_max",
+            "event": "groups",
+            "limit": 5
+          },
+          {
+            "id": "orders-min",
+            "kind": "value_min",
+            "event": "orders",
+            "limit": 1426
+          },
+          {
+            "id": "orders-max",
+            "kind": "value_max",
+            "event": "orders",
+            "limit": 1426
+          },
+          {
+            "id": "total_minor_units-min",
+            "kind": "value_min",
+            "event": "total_minor_units",
+            "limit": 2510685
+          },
+          {
+            "id": "total_minor_units-max",
+            "kind": "value_max",
+            "event": "total_minor_units",
+            "limit": 2510685
+          },
+          {
+            "id": "different_groups-min",
+            "kind": "value_min",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "different_groups-max",
+            "kind": "value_max",
+            "event": "different_groups",
+            "limit": 0
+          },
+          {
+            "id": "status-min",
+            "kind": "value_min",
+            "event": "status",
+            "limit": 200
+          },
+          {
+            "id": "status-max",
+            "kind": "value_max",
+            "event": "status",
+            "limit": 200
+          }
+        ],
+        "events": [
+          {
+            "name": "groups",
+            "entity": "repeated-query-params",
+            "value": 5
+          },
+          {
+            "name": "orders",
+            "entity": "repeated-query-params",
+            "value": 1426
+          },
+          {
+            "name": "total_minor_units",
+            "entity": "repeated-query-params",
+            "value": 2510685
+          },
+          {
+            "name": "different_groups",
+            "entity": "repeated-query-params",
+            "value": 0
+          },
+          {
+            "name": "status",
+            "entity": "repeated-query-params",
+            "value": 200
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.122
+    },
+    {
+      "project": "HTTPX",
+      "case": "loopback-json-roundtrip",
+      "report": {
+        "schema": 1,
+        "verdict": "pass",
+        "checked": 8,
+        "observations": 4,
+        "findings": [],
+        "uncovered": []
+      },
+      "trace": {
+        "schema": 1,
+        "complete": true,
+        "rules": [
+          {
+            "id": "status-min",
+            "kind": "value_min",
+            "event": "status",
+            "limit": 200
+          },
+          {
+            "id": "status-max",
+            "kind": "value_max",
+            "event": "status",
+            "limit": 200
+          },
+          {
+            "id": "rows-min",
+            "kind": "value_min",
+            "event": "rows",
+            "limit": 10000
+          },
+          {
+            "id": "rows-max",
+            "kind": "value_max",
+            "event": "rows",
+            "limit": 10000
+          },
+          {
+            "id": "different_rows-min",
+            "kind": "value_min",
+            "event": "different_rows",
+            "limit": 0
+          },
+          {
+            "id": "different_rows-max",
+            "kind": "value_max",
+            "event": "different_rows",
+            "limit": 0
+          },
+          {
+            "id": "different_params-min",
+            "kind": "value_min",
+            "event": "different_params",
+            "limit": 0
+          },
+          {
+            "id": "different_params-max",
+            "kind": "value_max",
+            "event": "different_params",
+            "limit": 0
+          }
+        ],
+        "events": [
+          {
+            "name": "status",
+            "entity": "loopback-json-roundtrip",
+            "value": 200
+          },
+          {
+            "name": "rows",
+            "entity": "loopback-json-roundtrip",
+            "value": 10000
+          },
+          {
+            "name": "different_rows",
+            "entity": "loopback-json-roundtrip",
+            "value": 0
+          },
+          {
+            "name": "different_params",
+            "entity": "loopback-json-roundtrip",
+            "value": 0
+          }
+        ]
+      },
+      "direct_assertion": "pass",
+      "verification_ms": 1.254
+    }
+  ]
+}

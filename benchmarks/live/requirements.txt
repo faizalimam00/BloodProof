@@ -1,0 +1,8 @@
+# Versions used in the reference run. Install into a disposable environment.
+psycopg[binary]==3.3.11
+pymongo==4.20.3
+httpx==0.29.0
+sqlalchemy==2.1.10
+pydantic==2.13.4
+starlette==1.6.0
+openpyxl==3.1.5

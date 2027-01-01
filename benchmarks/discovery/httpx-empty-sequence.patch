@@ -1,0 +1,110 @@
+diff --git a/httpx/_urls.py b/httpx/_urls.py
+index 301d087..2ea4bca 100644
+--- a/httpx/_urls.py
++++ b/httpx/_urls.py
+@@ -469,7 +469,7 @@ class QueryParams(typing.Mapping[str, str]):
+         q = httpx.QueryParams("a=123&a=456&b=789")
+         assert list(q.keys()) == ["a", "b"]
+         """
+-        return self._dict.keys()
++        return {k: v for k, v in self._dict.items() if v}.keys()
+
+     def values(self) -> typing.ValuesView[str]:
+         """
+@@ -481,7 +481,7 @@ class QueryParams(typing.Mapping[str, str]):
+         q = httpx.QueryParams("a=123&a=456&b=789")
+         assert list(q.values()) == ["123", "789"]
+         """
+-        return {k: v[0] for k, v in self._dict.items()}.values()
++        return {k: v[0] for k, v in self._dict.items() if v}.values()
+
+     def items(self) -> typing.ItemsView[str, str]:
+         """
+@@ -493,7 +493,7 @@ class QueryParams(typing.Mapping[str, str]):
+         q = httpx.QueryParams("a=123&a=456&b=789")
+         assert list(q.items()) == [("a", "123"), ("b", "789")]
+         """
+-        return {k: v[0] for k, v in self._dict.items()}.items()
++        return {k: v[0] for k, v in self._dict.items() if v}.items()
+
+     def multi_items(self) -> list[tuple[str, str]]:
+         """
+@@ -519,7 +519,7 @@ class QueryParams(typing.Mapping[str, str]):
+         q = httpx.QueryParams("a=123&a=456&b=789")
+         assert q.get("a") == "123"
+         """
+-        if key in self._dict:
++        if key in self:
+             return self._dict[str(key)][0]
+         return default
+
+@@ -598,19 +598,22 @@ class QueryParams(typing.Mapping[str, str]):
+         return q
+
+     def __getitem__(self, key: typing.Any) -> str:
+-        return self._dict[key][0]
++        values = self._dict[key]
++        if not values:
++            raise KeyError(key)
++        return values[0]
+
+     def __contains__(self, key: typing.Any) -> bool:
+-        return key in self._dict
++        return bool(self._dict.get(key))
+
+     def __iter__(self) -> typing.Iterator[typing.Any]:
+         return iter(self.keys())
+
+     def __len__(self) -> int:
+-        return len(self._dict)
++        return sum(bool(values) for values in self._dict.values())
+
+     def __bool__(self) -> bool:
+-        return bool(self._dict)
++        return any(self._dict.values())
+
+     def __hash__(self) -> int:
+         return hash(str(self))
+diff --git a/tests/models/test_empty_sequence_candidate.py b/tests/models/test_empty_sequence_candidate.py
+new file mode 100644
+index 0000000..2b8b8fd
+--- /dev/null
++++ b/tests/models/test_empty_sequence_candidate.py
+@@ -0,0 +1,37 @@
++import pytest
++import httpx
++
++@pytest.mark.parametrize("value", [[], ()])
++def test_empty_sequence_is_absent_from_mapping(value):
++    q = httpx.QueryParams({"filter": value})
++    assert str(q) == ""
++    assert q.multi_items() == []
++    assert q.get("filter", "absent") == "absent"
++    assert "filter" not in q
++    assert len(q) == 0
++    assert not q
++    assert list(q.keys()) == []
++    assert list(q.values()) == []
++    assert list(q.items()) == []
++    assert dict(q) == {}
++    with pytest.raises(KeyError):
++        q["filter"]
++
++def test_empty_sequence_with_nonempty_values():
++    q = httpx.QueryParams({"filter": [], "page": ["1", "2"]})
++    assert str(q) == "page=1&page=2"
++    assert dict(q) == {"page": "1"}
++    assert q.get_list("page") == ["1", "2"]
++    assert list(q.keys()) == ["page"]
++
++def test_merge_empty_sequence_preserves_serialized_removal():
++    q = httpx.QueryParams({"filter": "red", "page": "1"}).merge({"filter": []})
++    assert str(q) == "page=1"
++    assert dict(q) == {"page": "1"}
++    assert q.add("filter", "blue").get("filter") == "blue"
++
++def test_blank_string_is_not_empty_sequence():
++    q = httpx.QueryParams({"filter": ""})
++    assert str(q) == "filter="
++    assert dict(q) == {"filter": ""}
++    assert "filter" in q and bool(q)

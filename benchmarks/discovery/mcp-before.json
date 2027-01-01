@@ -1,0 +1,152 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "bloodproof_verify",
+      "arguments": {
+        "input": {
+          "schema": 1,
+          "complete": true,
+          "rules": [
+            {
+              "id": "wire_mismatch-min",
+              "kind": "value_min",
+              "event": "wire_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "wire_mismatch-max",
+              "kind": "value_max",
+              "event": "wire_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "length_mismatch-min",
+              "kind": "value_min",
+              "event": "length_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "length_mismatch-max",
+              "kind": "value_max",
+              "event": "length_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "truth_mismatch-min",
+              "kind": "value_min",
+              "event": "truth_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "truth_mismatch-max",
+              "kind": "value_max",
+              "event": "truth_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "keys_mismatch-min",
+              "kind": "value_min",
+              "event": "keys_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "keys_mismatch-max",
+              "kind": "value_max",
+              "event": "keys_mismatch",
+              "limit": 0
+            },
+            {
+              "id": "lookup_errors-min",
+              "kind": "value_min",
+              "event": "lookup_errors",
+              "limit": 0
+            },
+            {
+              "id": "lookup_errors-max",
+              "kind": "value_max",
+              "event": "lookup_errors",
+              "limit": 0
+            },
+            {
+              "id": "mapping_errors-min",
+              "kind": "value_min",
+              "event": "mapping_errors",
+              "limit": 0
+            },
+            {
+              "id": "mapping_errors-max",
+              "kind": "value_max",
+              "event": "mapping_errors",
+              "limit": 0
+            },
+            {
+              "id": "mapping_mismatches-min",
+              "kind": "value_min",
+              "event": "mapping_mismatches",
+              "limit": 0
+            },
+            {
+              "id": "mapping_mismatches-max",
+              "kind": "value_max",
+              "event": "mapping_mismatches",
+              "limit": 0
+            }
+          ],
+          "events": [
+            {
+              "name": "wire_mismatch",
+              "entity": "params-49",
+              "value": 0
+            },
+            {
+              "name": "length_mismatch",
+              "entity": "params-49",
+              "value": 1
+            },
+            {
+              "name": "truth_mismatch",
+              "entity": "params-49",
+              "value": 1
+            },
+            {
+              "name": "keys_mismatch",
+              "entity": "params-49",
+              "value": 1
+            },
+            {
+              "name": "lookup_errors",
+              "entity": "params-49",
+              "value": 1
+            },
+            {
+              "name": "mapping_errors",
+              "entity": "params-49",
+              "value": 3
+            },
+            {
+              "name": "mapping_mismatches",
+              "entity": "params-49",
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": 1, \"verdict\": \"fail\", \"checked\": 14, \"observations\": 7, \"findings\": [{\"rule\": \"length_mismatch-max\", \"entity\": \"params-49\", \"index\": 1, \"message\": \"value above maximum\"}, {\"rule\": \"truth_mismatch-max\", \"entity\": \"params-49\", \"index\": 2, \"message\": \"value above maximum\"}, {\"rule\": \"keys_mismatch-max\", \"entity\": \"params-49\", \"index\": 3, \"message\": \"value above maximum\"}, {\"rule\": \"lookup_errors-max\", \"entity\": \"params-49\", \"index\": 4, \"message\": \"value above maximum\"}, {\"rule\": \"mapping_errors-max\", \"entity\": \"params-49\", \"index\": 5, \"message\": \"value above maximum\"}], \"uncovered\": []}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}
