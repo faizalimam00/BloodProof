@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">BloodProof — Verify behavior. Replay the evidence.</title>
+  <desc id="desc">Original crimson diamond emblem on a dark diagnostic display, with a pulse trace and two verification states.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17090d"/><stop offset=".62" stop-color="#0b0c10"/><stop offset="1" stop-color="#200c12"/></linearGradient>
+    <linearGradient id="red" x2=".8" y2="1"><stop stop-color="#ff7787"/><stop offset=".4" stop-color="#e5304b"/><stop offset="1" stop-color="#8a102c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#6b2838" stroke-opacity=".13"/></pattern>
+  </defs>
+  <rect width="1200" height="350" rx="24" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="348" rx="23" fill="url(#grid)" stroke="#5f2634" stroke-width="2"/>
+  <path d="M28 48V28H48M1152 28h20v20M28 302v20h20M1152 322h20v-20" fill="none" stroke="#db3e56" stroke-width="2"/>
+  <path d="M60 275h84l12-15 13 28 20-49 21 36h97l18-16 13 16h345" fill="none" stroke="#ff425c" stroke-opacity=".45" stroke-width="2"/>
+  <g transform="translate(66 89)">
+    <path d="M66 0 132 66 66 132 0 66Z" fill="#1d0a11" stroke="#c8334b" stroke-width="2"/>
+    <path d="M66 15 117 66 66 117 15 66Z" fill="url(#red)"/>
+    <path d="M66 26c-8 13-25 29-25 44a25 25 0 0 0 50 0c0-15-17-31-25-44Z" fill="#130a0e"/>
+    <path d="m54 70 9 9 17-19" fill="none" stroke="#ffd8de" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+    <text x="232" y="102" font-size="13" font-weight="600" letter-spacing="4" fill="#fc6479">BUILT WITH BLOOD</text>
+    <text x="227" y="183" font-size="72" font-weight="800" letter-spacing="-4" fill="#f7f2f4">Blood<tspan fill="#ff405d">Proof</tspan></text>
+    <text x="232" y="220" font-size="22" fill="#c2a9b1">Verify behavior. Replay the evidence.</text>
+    <text x="60" y="317" font-size="13" letter-spacing="2" fill="#a68b94">LOCAL-FIRST  /  NATIVE VERIFICATION  /  OPEN SOURCE</text>
+  </g>
+  <g transform="translate(793 66)" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+    <rect width="340" height="218" rx="13" fill="#101015" stroke="#602735"/>
+    <path d="M0 39H340" stroke="#54232f"/><circle cx="19" cy="20" r="4" fill="#f84b62"/><circle cx="34" cy="20" r="4" fill="#8b3a4a"/><circle cx="49" cy="20" r="4" fill="#49202a"/>
+    <text x="67" y="25" font-size="12" fill="#bda2ab">bloodproof-project</text>
+    <text x="20" y="68" font-size="13" fill="#cebac2">$ record</text>
+    <text x="20" y="91" font-size="14" fill="#8cdbab">PASS  •  stable evidence</text>
+    <text x="20" y="126" font-size="13" fill="#cebac2">$ replay</text>
+    <text x="20" y="149" font-size="14" fill="#ff637a">FAIL  •  behavioral drift</text>
+    <path d="M20 181h39l7-12 9 23 13-31 10 20h223" fill="none" stroke="#eb3d56" stroke-width="2"/>
+    <text x="20" y="205" font-size="10" fill="#a98b95" letter-spacing="1">ILLUSTRATIVE VERDICT</text>
+  </g>
+</svg>

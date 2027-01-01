@@ -17,3 +17,6 @@ integration tests (the command/trace runtime itself uses only the stdlib).
 Run python3 integrations/project.py --project examples/project check for the
 real SQLite trace example. Keep the native Blood verifier authoritative; no
 MCP tool may execute arbitrary repository commands.
+
+For Replay, see REPLAY.md. Run approved capsules after changes; never refresh
+reviewed capsules or test-source locks to silence a regression.

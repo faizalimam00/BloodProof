@@ -107,12 +107,17 @@ working [SQLite retry fixture](examples/project) and the existing
 ## Baseline guard
 
 `bloodproof-project baseline` runs the reviewed config and, only if it passes,
-creates `bloodproof.lock.json` containing the config SHA-256 and a sorted
-multiset of **executed, non-skipped pytest test identity hashes**. Commit both
+creates `bloodproof.lock.json` containing the config SHA-256, a sorted multiset of **executed, non-skipped
+pytest test identity hashes**, and SHA-256 hashes of protected test-source
+files (lock schema 2). By default, protect Python files under tests/, root
+test_*.py, *_test.py, and conftest.py. Set a pytest check's optional `protect`
+list to explicit project-relative files or directories for other layouts.
+Directories are scanned for Python files. Schema-1 locks remain inventory-only. Commit both
 the configuration and reviewed baseline to your application repository.
 
 On subsequent checks, the presence of this baseline automatically enables a
-missing-test rule. Adding tests is allowed. Removing or skipping a previously
+missing-test rule. Adding tests in new files is allowed; modifying a protected file is
+flagged even if all test identities still run. Removing or skipping a previously
 executed test fails even if pytest itself returns success. Changing the config
 makes the baseline mismatch invalid. After a maintainer reviews intentional
 test renames, removals or config changes, run:
@@ -122,9 +127,16 @@ bloodproof-project baseline --replace
 ```
 
 This is not a tamper-proof barrier: an agent with write access could delete
-or modify the config or baseline, or rewrite assertions under the same test
-identity. Review their diffs and use normal branch protection/code review.
+or modify the config or baseline, or change an unprotected helper or assertion. The source guard is conservative:
+it detects byte changes, not test semantics. Even an intended edit to a
+protected file requires review and an explicit baseline refresh. Review diffs
+and use normal branch protection/code review.
 The lock does not freeze every future added test until explicitly refreshed.
+
+## Behavioral replay
+
+See [Replay](REPLAY.md) for recording stable observations from reviewed fixtures,
+then replaying them against later code and identifying behavioral drift.
 
 ## Agent and CI workflow
 
@@ -158,7 +170,8 @@ BloodProof commit SHA:
 
 The action builds the pinned Blood toolchain by default, or accepts an
 existing native binary with the `binary` input. It uses the app repository's
-checked-in config and optional lock. Set it up with standard CI events and
+checked-in config and optional lock. Set the optional `capsule` input to the
+reviewed capsule path to run replay instead of check. Set it up with standard CI events and
 branch protection if desired; no workflow is silently installed or enabled
 by `init`. As with other test runners, do not provide secrets to untrusted
 pull-request code.

@@ -1,0 +1,790 @@
+{
+  "sqlite-utils": {
+    "record": {
+      "schema": 1,
+      "verdict": "pass",
+      "config_sha256": "29c6c602fa069fd0e7fb582773b7fb4f53422753685116773db6c02504de1336",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "inventory-upsert",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 718,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 9,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "e98ffe06629e60614aef26418732708b7fda95fecbf9eab688757448807b85a6"
+        }
+      ],
+      "repeated_checks": [
+        {
+          "id": "inventory-upsert",
+          "verdict": "pass"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "inventory-upsert",
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "changes": [],
+            "reason": "observed event sequences match",
+            "order_checked": true,
+            "first_order_mismatch": -1
+          }
+        }
+      ],
+      "capsule_written": true,
+      "capsule_sha256": "e81c64896563f26701b05b85a47c0f17191732ed82df98da0078aa445bd47e43"
+    },
+    "stable_replay": {
+      "schema": 1,
+      "verdict": "pass",
+      "config_sha256": "29c6c602fa069fd0e7fb582773b7fb4f53422753685116773db6c02504de1336",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "inventory-upsert",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 416,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 9,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "e98ffe06629e60614aef26418732708b7fda95fecbf9eab688757448807b85a6"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "inventory-upsert",
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "changes": [],
+            "reason": "observed event sequences match",
+            "order_checked": true,
+            "first_order_mismatch": -1
+          }
+        }
+      ],
+      "capsule_sha256": "e81c64896563f26701b05b85a47c0f17191732ed82df98da0078aa445bd47e43"
+    },
+    "unmodified_rule_check_on_affected": {
+      "schema": 1,
+      "verdict": "pass",
+      "config_sha256": "29c6c602fa069fd0e7fb582773b7fb4f53422753685116773db6c02504de1336",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "inventory-upsert",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 468,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 9,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "10f3a1d59ea7677cd1aed3389b71c1789d42faa5f7a5b5978a0751f87525e05e"
+        }
+      ]
+    },
+    "affected_replay": {
+      "schema": 1,
+      "verdict": "fail",
+      "config_sha256": "29c6c602fa069fd0e7fb582773b7fb4f53422753685116773db6c02504de1336",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "inventory-upsert",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 417,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 9,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "10f3a1d59ea7677cd1aed3389b71c1789d42faa5f7a5b5978a0751f87525e05e"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "inventory-upsert",
+          "verdict": "fail",
+          "native": {
+            "schema": 1,
+            "verdict": "fail",
+            "changes": [
+              {
+                "event": "price_present",
+                "entity": "1",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "price",
+                "entity": "1",
+                "value": 20,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "stock_present",
+                "entity": "2",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "stock",
+                "entity": "2",
+                "value": 30,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "price_present",
+                "entity": "1",
+                "value": 0,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "price",
+                "entity": "1",
+                "value": 0,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "stock_present",
+                "entity": "2",
+                "value": 0,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "stock",
+                "entity": "2",
+                "value": 0,
+                "before": 0,
+                "after": 1
+              }
+            ],
+            "reason": "unexpected observed event count or value change",
+            "order_checked": true,
+            "first_order_mismatch": 1
+          }
+        }
+      ],
+      "capsule_sha256": "e81c64896563f26701b05b85a47c0f17191732ed82df98da0078aa445bd47e43"
+    },
+    "changed_event_tuples": 8
+  },
+  "httpx": {
+    "record": {
+      "schema": 1,
+      "verdict": "pass",
+      "config_sha256": "c84cbf6c266e13251578349e570a4a3c21de6a75b9ea76d06cf618de24fe87ce",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "query-params",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 114,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 172,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "88bc7c845acfd32ff59aeeeb22240477dcd2c6d226512a8487a4abcd8010192f"
+        }
+      ],
+      "repeated_checks": [
+        {
+          "id": "query-params",
+          "verdict": "pass"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "query-params",
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "changes": [],
+            "reason": "observed event multisets match",
+            "order_checked": false,
+            "first_order_mismatch": -1
+          }
+        }
+      ],
+      "capsule_written": true,
+      "capsule_sha256": "e6f83afce305030dd5006649b6a915e340e0d409cbb334cb2fa5795b3df5d5e4"
+    },
+    "stable_replay": {
+      "schema": 1,
+      "verdict": "pass",
+      "config_sha256": "c84cbf6c266e13251578349e570a4a3c21de6a75b9ea76d06cf618de24fe87ce",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "query-params",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 114,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 172,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "88bc7c845acfd32ff59aeeeb22240477dcd2c6d226512a8487a4abcd8010192f"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "query-params",
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "changes": [],
+            "reason": "observed event multisets match",
+            "order_checked": false,
+            "first_order_mismatch": -1
+          }
+        }
+      ],
+      "capsule_sha256": "e6f83afce305030dd5006649b6a915e340e0d409cbb334cb2fa5795b3df5d5e4"
+    },
+    "unmodified_rule_check_on_affected": {
+      "schema": 1,
+      "verdict": "pass",
+      "config_sha256": "c84cbf6c266e13251578349e570a4a3c21de6a75b9ea76d06cf618de24fe87ce",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "query-params",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 114,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 172,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "5c649a55a577b7d65a789836fb9fdad22431750de322bdf88c1fa8f145076d5a"
+        }
+      ]
+    },
+    "affected_replay": {
+      "schema": 1,
+      "verdict": "fail",
+      "config_sha256": "c84cbf6c266e13251578349e570a4a3c21de6a75b9ea76d06cf618de24fe87ce",
+      "baseline_used": false,
+      "source_guard_used": false,
+      "checks": [
+        {
+          "id": "query-params",
+          "kind": "trace",
+          "exit_code": 0,
+          "duration_ms": 114,
+          "verdict": "pass",
+          "native": {
+            "schema": 1,
+            "verdict": "pass",
+            "checked": 2,
+            "observations": 172,
+            "findings": [],
+            "uncovered": []
+          },
+          "trace_sha256": "5c649a55a577b7d65a789836fb9fdad22431750de322bdf88c1fa8f145076d5a"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "query-params",
+          "verdict": "fail",
+          "native": {
+            "schema": 1,
+            "verdict": "fail",
+            "changes": [
+              {
+                "event": "keys",
+                "entity": "0",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "truth",
+                "entity": "0",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "0",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "1",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "1",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "2",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "2",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "3",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "3",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "4",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "4",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "5",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "5",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "6",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "6",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "7",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "7",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "14",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "14",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "21",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "21",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "28",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "28",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "35",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "35",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "42",
+                "value": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "42",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "49",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "truth",
+                "entity": "49",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "49",
+                "value": 0,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "event": "keys",
+                "entity": "0",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "truth",
+                "entity": "0",
+                "value": 1,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "0",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "1",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "1",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "2",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "2",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "3",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "3",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "4",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "4",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "5",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "5",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "6",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "6",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "7",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "7",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "14",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "14",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "21",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "21",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "28",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "28",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "35",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "35",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "42",
+                "value": 2,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "42",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "keys",
+                "entity": "49",
+                "value": 1,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "truth",
+                "entity": "49",
+                "value": 1,
+                "before": 0,
+                "after": 1
+              },
+              {
+                "event": "mapping_errors",
+                "entity": "49",
+                "value": 3,
+                "before": 0,
+                "after": 1
+              }
+            ],
+            "reason": "unexpected observed event count or value change",
+            "order_checked": false,
+            "first_order_mismatch": -1
+          }
+        }
+      ],
+      "capsule_sha256": "e6f83afce305030dd5006649b6a915e340e0d409cbb334cb2fa5795b3df5d5e4"
+    },
+    "changed_event_tuples": 60
+  }
+}

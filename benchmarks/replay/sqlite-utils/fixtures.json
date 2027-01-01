@@ -1,0 +1,4 @@
+{
+  "initial": [{"id": 1, "stock": 10, "price": 20}, {"id": 2, "stock": 30, "price": 40}],
+  "updates": [{"id": 1, "stock": 11}, {"id": 2, "price": 41}]
+}

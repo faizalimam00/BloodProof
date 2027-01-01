@@ -52,6 +52,15 @@ jobs:
           project: examples/project
           binary: ${{ github.workspace }}/bloodproof
           report: ${{ runner.temp }}/bloodproof-project-evidence.json
+      - name: Record deterministic SQLite evidence
+        run: python3 integrations/project.py --project examples/project record "$RUNNER_TEMP/sqlite.replay.json"
+      - name: Replay through the composite action
+        uses: ./
+        with:
+          project: examples/project
+          binary: ${{ github.workspace }}/bloodproof
+          capsule: ${{ runner.temp }}/sqlite.replay.json
+          report: ${{ runner.temp }}/bloodproof-replay-evidence.json
       - name: Screening benchmark
         run: python3 benchmarks/screen.py --binary ./bloodproof
       - name: Real upstream regression benchmark
@@ -60,7 +69,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: bloodproof-project-evidence
-          path: ${{ runner.temp }}/bloodproof-project-evidence.json
+          path: |
+            ${{ runner.temp }}/bloodproof-project-evidence.json
+            ${{ runner.temp }}/bloodproof-replay-evidence.json
       - uses: actions/upload-artifact@v4
         with:
           name: bloodproof-oss-evidence

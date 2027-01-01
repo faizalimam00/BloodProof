@@ -1,194 +1,185 @@
-# BloodProof
+<p align="center">
+  <img src="docs/brand/bloodproof-banner.svg" alt="BloodProof — Verify behavior. Replay the evidence." width="100%">
+</p>
 
-**Independent evidence for AI-assisted software changes.**
+<p align="center">
+  <a href="https://github.com/faizalimam00/BloodProof/actions/workflows/ci.yml"><img src="https://github.com/faizalimam00/BloodProof/actions/workflows/ci.yml/badge.svg" alt="BloodProof CI"></a>
+  <a href="https://blood-lang.org/"><img src="https://img.shields.io/badge/Blood-0.0.30-E5304B?style=flat-square" alt="Blood 0.0.30"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-AD1535?style=flat-square" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/runtime-local--first-240D16?style=flat-square" alt="Local-first">
+</p>
 
-BloodProof is an experimental, local-first verification CLI written in [Blood](https://blood-lang.org/). It catches violations of explicitly declared business rules in observed event traces and returns short counterexamples in finite-state models. It is designed for developers and coding agents, not as an LLM wrapper.
+<p align="center">
+  <a href="#quick-start">Install</a> ·
+  <a href="#replay">Replay</a> ·
+  <a href="#connect-your-ai">AI integration</a> ·
+  <a href="#real-world-evidence">Evidence</a> ·
+  <a href="PROJECT.md">Docs</a>
+</p>
 
-> v0.1.0 development MVP. Blood is pre-alpha; the pinned compiler is 0.0.30. Do not use this as the sole production safety gate. No performance or adoption claims have been validated.
+---
+
+## Passing tests don't always mean correct behavior.
+
+An AI agent can make every test green and still change an observable outcome.
+BloodProof gives developers and agents an independent, repeatable evidence
+gate: **verify business rules, compare real behavior, and detect regressions
+without asking an LLM to grade its own work.**
+
+The verifier is written in [Blood](https://blood-lang.org/). The local Python
+companion orchestrates approved tests; the native engine issues the verdict.
+No AI API key, account, Docker, Kubernetes or paid service is required.
+
+> Experimental development MVP. Blood is pre-alpha, pinned to compiler 0.0.30.
+> Use alongside normal testing and review, not as a sole correctness guarantee.
+
+| Capability | What it does |
+|---|---|
+| **Verify** | Check explicit event counts, values, and ordering rules. |
+| **Explore** | Find shortest counterexamples in an explicit finite-state graph. |
+| **Diff** | Compare event multiplicities and optional sequence order. |
+| **Replay** | Record stable behavior on approved fixtures; detect later drift. |
+| **Baseline guard** | Flag removed/skipped pytest tests and changed protected test sources. |
+| **Agent integration** | Expose native verification via CLI, MCP, agent skills and CI. |
 
 ## Quick start
 
-With Git and supported Clang already installed, bootstrap in one line:
-
-```sh
-git clone https://github.com/faizalimam00/BloodProof.git && cd BloodProof && sh scripts/bootstrap.sh
-```
-
-Bootstrap downloads the pinned upstream Blood installer only if needed, builds the verifier and prints MCP configuration. It does not modify the AI client's settings. Inspect scripts first if you prefer manual installation below.
-
-Requirements: macOS Apple Silicon or Linux x86-64/arm64 supported by Blood, Clang 16+ (18+ on Linux arm64), Git, and Python 3 only if using MCP.
+Install on supported macOS Apple Silicon or Linux x86-64/arm64 with Git,
+Clang 16+ (18+ on Linux arm64), and Python 3 for the project companion:
 
 ```sh
 git clone https://github.com/faizalimam00/BloodProof.git
 cd BloodProof
-# Official upstream installer; inspect before executing.
-curl -fsSL https://blood-lang.org/install.sh -o /tmp/blood-install.sh
-sh /tmp/blood-install.sh --version 0.0.30
+sh scripts/bootstrap.sh
 export PATH="$HOME/.blood/bin:$HOME/.local/bin:$PATH"
-sh scripts/install.sh
-bloodproof verify examples/valid-charge.json
-bloodproof verify examples/duplicate-charge.json  # exits 1 intentionally
-bloodproof explore examples/payment-model.json    # exits 1 intentionally
-bloodproof diff examples/side-effect-diff.json    # exits 1 intentionally
 ```
 
-No account, tokens, cloud service, Docker or Kubernetes required. Once Blood is installed, verification runs locally. GitHub Actions builds a Linux binary artifact for successful runs; native binaries for other operating systems are not yet published.
+Bootstrap builds the pinned native compiler target and prints MCP configuration.
+Inspect the script first; it downloads the official Blood installer if needed.
+It does not configure AI clients automatically.
 
-## One-command repository integration
-
-After installation, enter your application repository and run:
+**Bring it to an existing repository:**
 
 ```sh
+cd /path/to/your/app
 bloodproof-project init
 bloodproof-project check
-bloodproof-project baseline  # optional, passing pytest suite only
+bloodproof-project baseline   # optional, after passing pytest checks
 ```
 
-The companion creates a reviewable config, runs the existing tests with
-native Blood verification, emits machine-readable results, and can detect
-missing/skipped baseline test identities. It also supports custom commands
-and approved business-rule trace producers. The core verifier remains Blood;
-the companion is a thin Python orchestration layer.
+`init` detects pytest or npm scripts and creates a reviewable config. No tests
+are executed on initialization; application dependencies must already be
+installed. Native trace checks require explicitly instrumented tests or probes.
 
-[Full integration guide](PROJECT.md) · [GitHub Action](action.yml) ·
-[Real HTTPX integration results](benchmarks/project/README.md)
+[Repository configuration and CI](PROJECT.md) · [Native engine manual](docs/ENGINE.md)
 
-## Plug into an AI agent
+## Replay
 
-**Universal prompt** (for any coding assistant with a shell):
+**Same reviewed inputs. New execution. Independent verdict.**
 
-> Clone https://github.com/faizalimam00/BloodProof and follow its README. Read skills/bloodproof/SKILL.md. Use BloodProof on my approved business requirements and real test observations, report its JSON verdict, and reproduce failures before claiming the fix works.
-
-For an MCP-capable host, add the following stdio server using absolute paths on your machine. Client configuration formats vary; use the host's documented MCP settings.
-
-```json
-{
-  "mcpServers": {
-    "bloodproof": {
-      "command": "python3",
-      "args": [
-        "/absolute/path/to/BloodProof/integrations/mcp_server.py",
-        "--binary",
-        "/absolute/path/to/.local/bin/bloodproof"
-      ]
-    }
-  }
-}
-```
-
-Generate this config automatically with `python3 scripts/agent_config.py` (after installation). The three tools are `bloodproof_verify`, `bloodproof_explore`, and `bloodproof_diff` with an inline `{"input": {...}}` argument. Copy the skill folder to your host's supported skills location if desired. MCP is a thin transport; the verifier itself is Blood. Hosted chat-only assistants need a connected execution environment or an MCP host to actually run the tool.
-
-## Observed behavior
-
-Input example:
-
-```json
-{
-  "schema": 1,
-  "complete": true,
-  "rules": [
-    {"id": "one-charge", "kind": "at_most", "event": "charged", "limit": 1},
-    {"id": "authorized", "kind": "requires_prior", "event": "charged", "other": "authorized"}
-  ],
-  "events": [
-    {"name": "authorized", "entity": "order-1"},
-    {"name": "charged", "entity": "order-1"},
-    {"name": "charged", "entity": "order-1"}
-  ]
-}
-```
-
-Each rule applies separately to each entity. Event array order is observed order, not wall-clock time. The CLI reports JSON containing verdict, rule count, observation count, uncovered rules, and findings with zero-based event indexes.
-
-| Rule | Meaning |
-|---|---|
-| at_most | Count the named event per entity; limit is a nonnegative integer. |
-| requires_prior | Each named event needs an earlier matching other event on that entity. |
-| requires_after | Each named event needs a later matching other event on that entity. |
-| forbid | The named event must never occur. |
-| value_min | Event value must be >= limit. |
-| value_max | Event value must be <= limit. |
-
-Event value defaults to 0; emit an explicit numeric value for value rules. A partial trace cannot establish an absence; set complete=true only for the relevant closed observation window. Unexercised rules produce an inconclusive result rather than a vacuous pass, except an absent forbidden event in an explicitly complete, nonempty observation window. Positive observed violations such as duplicate charges can fail on partial traces. The tool does not automatically collect traces. Use the small explicit recorders in `integrations/python/bloodproof_trace.py` or `integrations/typescript/bloodproof_trace.ts` to emit observations during tests.
-
-## Finite-state exploration
+From the BloodProof checkout, try the included real SQLite retry example:
 
 ```sh
-bloodproof explore examples/payment-model.json
+bloodproof-project --project examples/project record /tmp/bp-example.replay.json
+bloodproof-project --project examples/project replay /tmp/bp-example.replay.json
 ```
 
-Supply schema, initial state, distinct named states, directed transitions (from/action/to), forbidden states and optional max_depth (default 32). Breadth-first exploration returns a shortest path to a forbidden state. A depth-limited result is inconclusive unless a violation is found. A pass applies only to the provided finite graph, not source code or unstated transitions.
+For your own repository, add reviewed trace checks and fixture paths to
+`bloodproof.json`, then:
 
-## Behavioral diff
+```sh
+bloodproof-project record
+# Change the implementation, leaving approved fixtures and expectations intact.
+bloodproof-project replay --output replay-report.json
+```
 
-Run `bloodproof diff examples/side-effect-diff.json`. Provide schema 1, complete, baseline and candidate event arrays, and optional allow_events (explicitly approved event names to exclude). The engine compares exact event name/entity/value tuples by multiplicity. It does not compare causal order or infer semantic equivalence; use the ordering rules in verify mode for sequence requirements. Use matching test inputs and known-complete observation windows for both runs.
+Recording runs the same checks twice and rejects unstable evidence. The capsule
+includes configuration and fixture hashes and actual observations, not AI-made
+predictions. Replay executes the real probe again and uses the native engine to
+compare its output. It can fail even when ordinary checks stay green.
 
-## Verdict contract
+Additionally, pytest baseline locks protect both executed test identities and
+the content of protected test files. Changing an assertion without renaming
+the test no longer evades the source guard. Legitimate source edits require
+maintainer review and an explicit baseline refresh.
+
+[Replay reference](REPLAY.md) · [Reproducible real-library experiment](benchmarks/replay/README.md)
+
+## Connect your AI
+
+For any coding agent with shell access, use this prompt:
+
+> Install BloodProof from https://github.com/faizalimam00/BloodProof.
+> Read skills/bloodproof/SKILL.md and my reviewed project configuration.
+> Run checks and any existing Replay capsule before and after changes.
+> Report actual verdicts and fix implementation failures without weakening
+> the requirements, deleting tests or regenerating reviewed evidence.
+
+For MCP hosts, generate a local configuration from the installed repository:
+
+```sh
+python3 scripts/agent_config.py
+```
+
+Available MCP tools: `bloodproof_verify`, `bloodproof_explore` and
+`bloodproof_diff`. All accept a JSON document as an inline `input` argument.
+MCP does not expose arbitrary command execution; the project companion is a
+separate, explicitly invoked CLI for reviewed commands.
+
+Copy [the agent skill](skills/bloodproof/SKILL.md) to a supported skill directory.
+Hosted chat-only assistants need a connected runtime or MCP host.
+
+## Real world evidence
+
+These are locally executed experiments, not adoption statistics or claims of
+superiority to conventional tests.
+
+| Experiment | Measured result |
+|---|---|
+| [Historical OSS regressions](benchmarks/oss/README.md) — sqlite-utils, Ruff, Black | 11/11 affected releases flagged; 17/17 fixed-release and smoke checks passed |
+| [Live application validation](benchmarks/live/README.md) — PostgreSQL, MongoDB, SQLAlchemy, Pydantic, Starlette, HTTPX | 28/28 contract checks across 1,000 generated transactions and 10,000 public retail invoice lines |
+| [HTTPX bug candidate](benchmarks/discovery/README.md) | 26/57 input variants initially failed; 57/57 passed after a local patch; 831 existing model tests and 5 new tests passed |
+| [HTTPX project integration](benchmarks/project/README.md) | Missing-test experiment flagged despite pytest returning success |
+| [Real-application replay](benchmarks/replay/README.md) — sqlite-utils, HTTPX | Both stable replays passed; both affected runs passed coarse checks but failed replay (8 and 60 changed event tuples) |
+| [Screening benchmark](benchmarks/screen.py) | 50/50 seeded failures detected; 50/50 corrected examples passed |
+
+The HTTPX candidate was independently reproduced. Novelty and upstream
+maintainer acceptance remain unverified; it is not an accepted upstream fix.
+Changed event tuples and failing variants are not independent bug counts.
+
+## Verdicts, not promises
 
 | Exit | Verdict | Meaning |
-|---|---|---|
-| 0 | pass | Supplied evidence satisfies exercised rules, or all reachable model states were checked. |
-| 1 | fail | Observed rule violation or reachable forbidden model state. |
-| 2 | invalid | Input, invocation or I/O error. |
-| 3 | inconclusive | Incomplete evidence, uncovered rules, or exploration depth limit. |
+|---:|---|---|
+| 0 | PASS | Supplied evidence satisfies exercised rules or matches the baseline. |
+| 1 | FAIL | Observed violation, drift, or reachable forbidden state. |
+| 2 | INVALID | Malformed input, execution or configuration error. |
+| 3 | INCONCLUSIVE | Insufficient evidence or exploration limit. |
 
-CLI input cap: 8 MB, 100 rules, 10,000 observations; model cap: 1,000 states, 10,000 transitions. The CLI is for trusted local files. Do not expose it directly as an untrusted network endpoint. MCP accepts inline input, uses a private temporary directory, never invokes a shell, and times out after 30 seconds. Never include real credentials or personal data in reports.
+BloodProof does not automatically instrument arbitrary code, infer business
+requirements, snapshot production systems, prove arbitrary programs, or
+guarantee that all regressions are detected. Replay needs stable fixtures and
+controlled test state; protected source hashes detect byte changes, not semantic
+weakening. Commit only non-sensitive evidence and review baseline changes.
 
-## Development and phases
+## Develop and contribute
 
 ```sh
 blood check
 blood lint
 blood test --engine vm
-blood test                 # native, requires Clang
+blood test
 blood build --release -o bloodproof
 python3 -m unittest discover -s tests -v
 ```
 
-- Phase 1: native-language rule verification, explicit input contracts, reproducible examples and tests.
-- Phase 2: finite graph exploration and shortest counterexamples.
-- Phase 3: local MCP transport, agent skill, installer and CI.
-- Phase 4: explicit Python/TypeScript recorders, observed event multiset diff, generated MCP configuration, and native end-to-end adapter tests. Automated recording/replay capsules and broader differential execution remain planned.
-- Phase 5 screening: reproducible executed toy-workflow benchmark (`python3 benchmarks/screen.py` after building). Followed by Phase 6 historical regression validation on real upstream releases.
+The integration tests use pytest. The core CLI and orchestration require no
+model API. See [AGENTS.md](AGENTS.md), the [native engine](docs/ENGINE.md),
+[project guide](PROJECT.md) and [Replay guide](REPLAY.md) before contributing.
 
-The current BFS is implemented in Blood and is bounded to explicit state graphs. It does not claim to formally verify arbitrary programs or automatically model external systems.
+---
 
-## Screening benchmark
-
-Run `python3 benchmarks/screen.py --binary ./bloodproof`. It executes five small instrumented example workflows, ten values per workflow, with both a deliberately broken and corrected implementation. It measures 100 independent CLI invocations with generated input documents. This is an initial screening suite, not a benchmark of independent real-world defects, competing tools, or developer adoption. On a local Linux x86-64 run, the suite detected 50/50 deliberately seeded failures and passed 50/50 corrected cases (median subprocess plus verification time approximately 1.03 ms). Timing is environment-specific.
-
-## Real open-source application benchmark
-
-Phase 6 validates 11 documented regressions in unmodified released versions of
-**sqlite-utils, Ruff and Black**. All 11 older-release defects were flagged,
-and all 17 fixed-release or smoke checks passed. All 28 verdicts matched
-ordinary direct assertions; this is not a claim of superiority or new bug
-discovery. The probes are project-specific, and external developer validation
-remains pending.
-
-```sh
-python3 benchmarks/oss/run.py --binary ./bloodproof \
-  --cache /tmp/bloodproof-oss-packages --install
-```
-
-See [the reproducible benchmark, issue links and limitations](benchmarks/oss/README.md)
-and [the recorded verification evidence](benchmarks/oss/evidence.json).
-The benchmark downloads pinned historical releases into an isolated cache;
-it requires no AI subscription or service accounts.
-
-## Live application validation and discovery
-
-- [Live test harness](benchmarks/live/README.md): PostgreSQL, MongoDB,
-  SQLAlchemy, Pydantic, Starlette and HTTPX. Verified 14 contracts on 1,000
-  generated transactions and again on 10,000 actual public UCI retail invoice
-  lines (28/28 checks). Real local database processes, no mocks.
-- [HTTPX discovery experiment](benchmarks/discovery/README.md): a property
-  sweep found an empty-sequence mapping inconsistency in HTTPX 0.29.0 and an
-  unmodified upstream revision. One candidate bug, 26/57 failing input
-  variants, 57/57 passing with the local repair. All 831 existing model tests
-  and five new regression tests passed after the patch. Novelty and upstream
-  acceptance remain unverified. No claims of superiority or automatic repair.
-
-## License
-
-MIT.
+<p align="center">
+  <strong>Built in Blood. Backed by evidence.</strong><br>
+  <a href="https://blood-lang.org/">Blood language</a> · <a href="LICENSE">MIT License</a> · <a href="https://github.com/faizalimam00/BloodProof/issues">Open an issue</a>
+</p>

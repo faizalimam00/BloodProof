@@ -12,7 +12,10 @@ consult `bloodproof-project check --show-output` locally if test details are
 needed. Do not edit or replace `bloodproof.lock.json` without maintainer review.
 When configuring a new repository, `bloodproof-project init` detects compatible
 test commands and writes a reviewable configuration without running them;
-use `baseline` after a passing pytest run to lock the executed test inventory.
+use `baseline` after a passing pytest run to lock the executed test inventory
+and protected test-source hashes. Never rewrite protected assertions to silence
+a failure. If a reviewed replay capsule exists, run `bloodproof-project replay`
+using its original fixtures. See REPLAY.md for recording and limitations.
 Review configured commands before executing them. No background execution or
 automatic business-rule inference is performed.
 
@@ -21,6 +24,6 @@ automatic business-rule inference is performed.
 3. Write schema-1 JSON with `rules`, `events`, and `complete`. Set complete=false unless collection covers the relevant finite observation window.
 4. Run `bloodproof verify INPUT.json` or call MCP tool `bloodproof_verify` with {"input": document}.
 5. For an explicit finite-state model, call `bloodproof explore MODEL.json` or MCP `bloodproof_explore`.
-6. If baseline and candidate observations use identical inputs, run `bloodproof diff DIFF.json` or MCP `bloodproof_diff` to identify count/value drift. Approve exclusions explicitly.
+6. If baseline and candidate observations use identical inputs, run `bloodproof diff DIFF.json` or MCP `bloodproof_diff` to identify count/value drift; use ordered=true for sequence-sensitive observations. Approve exclusions explicitly.
 7. Use findings as evidence, distinguish invalid/inconclusive from pass, and replay failures after a fix. A pass only covers supplied evidence; it is not proof of arbitrary code correctness.
 8. Never rewrite an approved rule just to make a failure disappear.

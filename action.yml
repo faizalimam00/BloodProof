@@ -10,6 +10,9 @@ inputs:
   report:
     description: 'Path to write the JSON report'
     default: 'bloodproof-report.json'
+  capsule:
+    description: 'Optional reviewed replay capsule path relative to the project (or absolute); otherwise run ordinary checks'
+    default: ''
 runs:
   using: composite
   steps:
@@ -18,6 +21,7 @@ runs:
       env:
         BP_PROJECT: ${{ inputs.project }}
         BP_BINARY: ${{ inputs.binary }}
+        BP_CAPSULE: ${{ inputs.capsule }}
         BP_REPORT: ${{ inputs.report }}
       run: |
         set -euo pipefail
@@ -25,4 +29,8 @@ runs:
           sh "$GITHUB_ACTION_PATH/scripts/bootstrap.sh"
           BP_BINARY="$HOME/.local/bin/bloodproof"
         fi
-        python3 "$GITHUB_ACTION_PATH/integrations/project.py" --binary "$BP_BINARY" --project "$BP_PROJECT" check --output "$BP_REPORT"
+        if [ -n "$BP_CAPSULE" ]; then
+          python3 "$GITHUB_ACTION_PATH/integrations/project.py" --binary "$BP_BINARY" --project "$BP_PROJECT" replay "$BP_CAPSULE" --output "$BP_REPORT"
+        else
+          python3 "$GITHUB_ACTION_PATH/integrations/project.py" --binary "$BP_BINARY" --project "$BP_PROJECT" check --output "$BP_REPORT"
+        fi

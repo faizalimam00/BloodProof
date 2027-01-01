@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "query-params",
+      "kind": "trace",
+      "argv": ["python3", "observe.py"],
+      "fixtures": ["fixtures.json"],
+      "rules": [
+        {"id": "cases-min", "kind": "value_min", "event": "cases", "limit": 57},
+        {"id": "cases-max", "kind": "value_max", "event": "cases", "limit": 57}
+      ]
+    }
+  ]
+}

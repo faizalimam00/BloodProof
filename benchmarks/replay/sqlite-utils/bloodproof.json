@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "inventory-upsert",
+      "kind": "trace",
+      "argv": ["python3", "observe.py"],
+      "fixtures": ["fixtures.json"],
+      "order_sensitive": true,
+      "rules": [
+        {"id": "row-min", "kind": "value_min", "event": "rows", "limit": 2},
+        {"id": "row-max", "kind": "value_max", "event": "rows", "limit": 2}
+      ]
+    }
+  ]
+}

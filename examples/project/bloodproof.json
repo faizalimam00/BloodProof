@@ -6,6 +6,8 @@
       "kind": "trace",
       "argv": ["python3", "observe.py"],
       "timeout_seconds": 30,
+      "fixtures": [],
+      "order_sensitive": true,
       "rules": [
         {"id": "exactly-one-min", "kind": "value_min", "event": "charge_count", "limit": 1},
         {"id": "exactly-one-max", "kind": "value_max", "event": "charge_count", "limit": 1},
