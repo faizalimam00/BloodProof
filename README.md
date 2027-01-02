@@ -156,7 +156,7 @@ not add BloodProof as a dependency. Open PRs are not maintainer endorsements.
 
 | Upstream pull request | Reproducible evidence | Status on 2027-01-02 |
 |---|---|---|
-| [Trawl #14](https://github.com/Tuhin-SnapD/trawl/pull/14) — command-output truncation metadata | [42 checks; 24 failing before, 0 after](benchmarks/upstream/trawl/README.md) | Open; automated review reported no actionable comments |
+| [Trawl #14](https://github.com/Tuhin-SnapD/trawl/pull/14) — command-output truncation metadata | [42 checks; 24 failing before, 0 after](benchmarks/upstream/trawl/README.md) | **Merged** on 2027-01-02 ([upstream commit](https://github.com/Tuhin-SnapD/trawl/commit/899b1c8deb13fccb30f2d6a7dd6ee4406f9cf0ba)); automated review reported no actionable findings |
 | [PyPika #3652](https://github.com/kayak/pypika/pull/3652) — SQLite compound pagination | [24 real SQLite query comparisons; 12 failing before, 0 after](benchmarks/upstream/pypika-compound-pagination/README.md) | Open; awaiting review |
 
 The Trawl issue was already reported. The PyPika defect was independently
