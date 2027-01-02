@@ -163,6 +163,28 @@ The Trawl issue was already reported. The PyPika defect was independently
 reproduced and no matching issue or patch for its exact scope was found in
 our search; upstream confirmation is pending.
 
+### Reproduce the upstream fixes
+
+With BloodProof built and Python 3.12+, run the two upstream probes against
+their pinned commits and the bundled patches. The runner uses temporary
+directories and does not modify existing checkouts.
+
+```bash
+# Fetch the pinned public commits and rerun both real probes
+python3 benchmarks/upstream/replay.py --fetch
+
+# Offline: use local Git clones under ../upstream
+python3 benchmarks/upstream/replay.py --checkout-root ../upstream
+
+# Verify only the saved inputs and native verdicts (not a fresh upstream run)
+python3 benchmarks/upstream/replay.py --recorded-only
+```
+
+A successful live replay reproduces **66 checks, 36 failures before the fixes,
+and zero failures after**. The runner compares the fresh rule/event data and
+native verdicts with the published records, and exits nonzero on any mismatch.
+See [replay details](benchmarks/upstream/README.md).
+
 ## Verdicts, not promises
 
 | Exit | Verdict | Meaning |
